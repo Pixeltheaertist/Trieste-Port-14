@@ -1,7 +1,7 @@
 # Coffee
 - type: entity
   id: TP14InstantInstantCoffee
-  parent: [ BaseItem, SolutionVeryTiny ]
+  parent: [ BaseItem, SolutionSmall ]
   suffix: Trieste
   name: instant coffee
   description: A bag of instant coffee.
@@ -18,9 +18,9 @@
     solution:
       reagents:
       - ReagentId: TP14ReagentInstantCoffee
-        Quantity: 15
+        Quantity: 60
   - type: Sprite # TODO - add custom sprite
-    sprite: Objects/Specific/Hydroponics/cocoa.rsi
+    sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
     state: seed
   - type: SolutionTransfer
     maxTransferAmount: 5
