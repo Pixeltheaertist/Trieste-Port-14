@@ -1,0 +1,10 @@
+flavor-complex-ground-coffee-light = like bright, fruity coffee grounds
+flavor-complex-ground-coffee-medium = like smooth, nutty coffee grounds
+flavor-complex-ground-coffee-dark = like smoky, spicy coffee grounds
+flavor-complex-ground-coffee-burnt = like charcoal and ash
+flavor-complex-burnt-coffee = awful, burnt, chalky and ashy
+flavor-complex-coffee-aroma-light = with a bright, fruity finish
+flavor-complex-coffee-aroma-medium = with a smooth, nutty body
+flavor-complex-coffee-aroma-dark = with a smoky, spicy bite
+flavor-complex-brew-quality-low = like it was thrown together
+flavor-complex-brew-quality-high = like it was made with love and care
