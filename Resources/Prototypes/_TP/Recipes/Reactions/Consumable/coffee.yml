@@ -43,10 +43,12 @@
 - type: reaction
   id: TP14InstantCoffeeToCoffee
   minTemp: 350
+  requiredMixerCategories:
+  - Stir
   reactants:
     TP14ReagentInstantCoffee:
       amount: 1
     Water:
-      amount: 1
+      amount: 2
   products:
-    Coffee: 2
+    Coffee: 3

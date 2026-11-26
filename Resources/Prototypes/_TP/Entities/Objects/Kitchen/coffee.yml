@@ -1,51 +1,3 @@
-# Coffee Filters
-- type: entity
-  id: TP14CoffeeFilter
-  parent: BaseItem
-  suffix: Trieste
-  name: coffee filter
-  description: A single-use filter for a boiler.
-  components:
-  - type: CoffeeFilter
-    dirtyPrototype: TP14CoffeeFilterDirty
-  - type: Item
-    size: Small
-  - type: Sprite
-    sprite: _TP/Objects/Tools/kitchen.rsi
-    state: filter
-  - type: Tag
-    tags:
-    - TP14TagCoffeeFilter
-
-- type: entity
-  parent: TP14CoffeeFilter
-  id: TP14CoffeeFilterDirty
-  suffix: Trieste
-  name: dirty coffee filter
-  description: Smells of old, burnt coffee.
-  components:
-  - type: CoffeeFilter
-    isDirty: true
-    dirtyPrototype: null
-  - type: Sprite
-    sprite: _TP/Objects/Tools/kitchen.rsi
-    state: filter-dirty
-
-- type: entity
-  id: TP14CoffeeFilterInfinite
-  parent: BaseItem
-  suffix: Trieste, Play-Time Award
-  name: forever-use coffee filter
-  description: A filter for a boiler. This one seems spotless, despite its age! A token for the heartiest of coffee lovers.
-  components:
-  - type: CoffeeFilter
-    infiniteUses: true
-  - type: Item
-    size: Small
-  - type: Sprite
-    sprite: _TP/Objects/Tools/kitchen.rsi
-    state: filter-forever
-
 # Coffee
 - type: entity
   parent: [ BaseItem, SolutionVeryTiny ]
@@ -160,12 +112,16 @@
   description: A basket for coffee grounds. Connects to the coffee machine.
   components:
   - type: Solution
-    id: food # The coffee maker reads the basket's "food" solution; the base's default id is "solution".
+    id: basket
   - type: ExaminableSolution
-    solution: food
-  - type: FitsAsBasket
+    solution: basket
+  - type: DrainableSolution
+    solution: basket
+  - type: Tag
+    tags:
+    - CoffeeBasket
   - type: FitsInDispenser # Lets the basket sit in the grinder's beaker slot, so beans grind straight into it.
-    solution: food
+    solution: basket
   - type: Item
     size: Normal
     inhandVisuals:
@@ -174,9 +130,9 @@
       right:
       - state: Basket-Right
   - type: MixableSolution
-    solution: food
+    solution: basket
   - type: RefillableSolution
-    solution: food
+    solution: basket
   - type: Sprite
     sprite: _TP/Objects/Tools/kitchen.rsi
     state: basket
@@ -184,4 +140,4 @@
     maxTransferAmount: 30
     transferAmount: 5
   - type: Spillable
-    solution: food
+    solution: basket
