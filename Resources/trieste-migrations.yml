@@ -118,3 +118,8 @@ AirlockExternalTrench: AirlockExternal
 AirlockExternalTrenchFilled: AirlockExternal
 AirlockExternalGlassBell: TP14AirlockExternalDivingBellSweetwater
 AirlockExternalGlassBellFilled: TP14AirlockExternalDivingBellTrieste
+
+# 2026-12-01
+TP14BoxCoffeeBeans: TP14BoxCoffeeBeansLight
+TP14BoxCoffeeFilter: null
+TP14CoffeeFilter: null

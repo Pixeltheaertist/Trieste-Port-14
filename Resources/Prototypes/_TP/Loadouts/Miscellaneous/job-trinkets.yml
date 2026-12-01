@@ -433,27 +433,6 @@
     - PlushieLizardJobPsychologist
 
 - type: loadout
-  id: TP14LoadoutGoldenCoffeeFilterBar
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: SeniorBar
-  storage:
-    back:
-    - TP14CoffeeFilterInfinite
-
-- type: loadout
-  id: TP14LoadoutGoldenCoffeeFilterHoP
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:RoleTimeRequirement
-      role: JobHeadOfPersonnel
-      time: 52h
-  storage:
-    back:
-    - TP14CoffeeFilterInfinite
-
-- type: loadout
   id: TP14LoadoutLizardPlushieBasinTechnician
   effects:
   - !type:JobRequirementLoadoutEffect
