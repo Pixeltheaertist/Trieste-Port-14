@@ -30,7 +30,6 @@ Planet-side the people will demand a little coffee. You can find the necessary i
 </Box>
 <Box>
 <GuideEntityEmbed Entity="TP14CoffeeMaker"/>
-<GuideEntityEmbed Entity="TP14CoffeeFilter"/>
 <GuideEntityEmbed Entity="Pitcher"/>
 </Box>
 
