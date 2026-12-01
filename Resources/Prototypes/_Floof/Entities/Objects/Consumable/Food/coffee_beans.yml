@@ -1,19 +1,17 @@
 - type: entity
   abstract: true
-  parent: BaseItem
+  parent: [SolutionFood, SolutionTiny, BaseItem]
   id: FoodCoffeeBeansBase
   components:
   - type: Item
     size: Tiny
+    shape:
+    - 0,0,0,1
     sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
   - type: Sprite
     sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
 
 - type: entity
   parent: FoodCoffeeBeansBase
@@ -37,13 +35,11 @@
     heldPrefix: produce-beans-light
   - type: Sprite
     state: produce-beans-light
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GroundCoffeeLight
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeLight
+        Quantity: 15
 
 - type: entity
   parent: FoodCoffeeBeansBase
@@ -55,13 +51,11 @@
     heldPrefix: produce-beans-medium
   - type: Sprite
     state: produce-beans-medium
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GroundCoffeeMedium
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeMedium
+        Quantity: 15
 
 - type: entity
   parent: FoodCoffeeBeansBase
@@ -73,13 +67,11 @@
     heldPrefix: produce-beans-dark
   - type: Sprite
     state: produce-beans-dark
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GroundCoffeeDark
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeDark
+        Quantity: 15
 
 - type: entity
   parent: FoodCoffeeBeansBase
@@ -91,10 +83,8 @@
     heldPrefix: produce-beans-burnt
   - type: Sprite
     state: produce-beans-burnt
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GroundCoffeeBurnt
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeBurnt
+        Quantity: 15
