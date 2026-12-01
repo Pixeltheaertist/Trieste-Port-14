@@ -1,23 +1,17 @@
 <Document>
 # Coffee
-This page covers making coffee with the coffee maker, from the berry to the cup.
+This page covers making coffee with the coffee maker, from the bean to the cup.
 
 ## Getting beans
-Coffee berries are grown in botany. Cargo also sells a coffee supplies crate, which has a box of light roast beans, instant coffee, a pitcher, mugs, a stirrer and a tamper.
+Cargo sells a coffee supplies crate, which has a box each of light, medium and dark roast beans, instant coffee, a pitcher, mugs, a stirrer and a tamper.
 
 <Box>
-<GuideEntityEmbed Entity="FoodCoffee"/>
-<GuideEntityEmbed Entity="CoffeeSupplyCrate"/>
+<GuideEntityEmbed Entity="TP14CoffeeSupplyCrate"/>
 </Box>
-
-## Roasting
-Heat the berries. With time they will roast into light, then medium, then dark roast beans. Don't let them burn.
-
 <Box>
 <GuideEntityEmbed Entity="FoodCoffeeBeansRoastedLight"/>
 <GuideEntityEmbed Entity="FoodCoffeeBeansRoastedMedium"/>
 <GuideEntityEmbed Entity="FoodCoffeeBeansRoastedDark"/>
-<GuideEntityEmbed Entity="FoodCoffeeBeansBurnt"/>
 </Box>
 
 ## Grinding
@@ -25,15 +19,15 @@ The coffee basket fits in the grinder, so you can grind the beans directly into 
 
 <Box>
 <GuideEntityEmbed Entity="KitchenReagentGrinder"/>
-<GuideEntityEmbed Entity="CoffeeBasket"/>
+<GuideEntityEmbed Entity="TP14CoffeeBasket"/>
 </Box>
 
 ## Prepping the grounds
 Prepped grounds make better coffee. Use the stirrer on the basket first, then the tamper. Examine the basket to see what you've done so far.
 
 <Box>
-<GuideEntityEmbed Entity="CoffeeMixer"/>
-<GuideEntityEmbed Entity="CoffeePress"/>
+<GuideEntityEmbed Entity="TP14CoffeeMixer"/>
+<GuideEntityEmbed Entity="TP14CoffeePress"/>
 </Box>
 
 ## Brewing
@@ -42,7 +36,7 @@ Put the basket and a container into the coffee maker and turn it on. The machine
 The coffee maker board can be printed if you need another machine.
 
 <Box>
-<GuideEntityEmbed Entity="CoffeeMakerFilled"/>
+<GuideEntityEmbed Entity="TP14CoffeeMakerFilled"/>
 <GuideEntityEmbed Entity="Pitcher"/>
 </Box>
 
@@ -53,6 +47,6 @@ Botany can use spent grounds as plant fertilizer.
 Instant coffee is the quick way to get a cup when there's no coffee maker around. Pour some into a mug and add about twice as much water. The water has to be close to boiling, so heat it up first. Then stir it with a spoon and it turns into coffee.
 
 <Box>
-<GuideEntityEmbed Entity="InstantInstantCoffee"/>
+<GuideEntityEmbed Entity="TP14InstantInstantCoffee"/>
 </Box>
 </Document>
