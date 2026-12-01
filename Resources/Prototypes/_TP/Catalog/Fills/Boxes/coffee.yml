@@ -1,8 +1,8 @@
 - type: entity
-  id: TP14BoxCoffeeBeans
+  id: TP14BoxCoffeeBeansLight
   parent: BoxCardboard
   suffix: Trieste
-  name: box of coffee beans
+  name: box of light roast coffee beans
   description: A box filled with light roasted coffee beans.
   components:
   - type: Storage
@@ -12,6 +12,38 @@
     containers:
       storagebase:
         id: FoodCoffeeBeansRoastedLight
+        amount: 6
+
+- type: entity
+  id: TP14BoxCoffeeBeansMedium
+  parent: BoxCardboard
+  suffix: Trieste
+  name: box of medium roast coffee beans
+  description: A box filled with medium roasted coffee beans.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,2,3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: FoodCoffeeBeansRoastedMedium
+        amount: 6
+
+- type: entity
+  id: TP14BoxCoffeeBeansDark
+  parent: BoxCardboard
+  suffix: Trieste
+  name: box of dark roast coffee beans
+  description: A box filled with dark roasted coffee beans.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,2,3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: FoodCoffeeBeansRoastedDark
         amount: 6
 
 - type: entity
