@@ -1,0 +1,11 @@
+- type: Tag
+  id: CoffeeBasket
+
+- type: Tag
+  id: CoffeeStirrer
+
+- type: Tag
+  id: CoffeeTamper
+
+- type: Tag
+  id: Pitcher
