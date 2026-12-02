@@ -8,12 +8,6 @@
   id: CascadeOpsUplink
 
 - type: Tag
-  id: TP14TagCoffeeBeans
-
-- type: Tag
-  id: TP14TagCoffeeFilter
-
-- type: Tag
   id: TP14TagCoffeeMakerBoard
 
 - type: Tag
