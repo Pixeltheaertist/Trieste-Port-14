@@ -33,7 +33,7 @@ Ermucat - Programming
 
 Slckstr - Bugfixing
 
-DaCookieCakes - Programming, Debugging, Mapping
+DaCookieCakes - Programming, Debugging, Mapping, Spriting
 
 Powsu - Programming, Spriting
 
@@ -74,3 +74,7 @@ Beinskalle - Bugfixing, Spriting
 orangeAligator - Lobby Art
 
 GummyLeeches - Spriting
+
+Pachat-Kas - Bugfixing, Programming
+
+piepie3149 - Audio
