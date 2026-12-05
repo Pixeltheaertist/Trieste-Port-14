@@ -57,3 +57,18 @@
   - type: ConditionalSpawner
     prototypes:
     - TP14MobLeafSheep
+
+- type: entity
+  parent: MarkerBase
+  id: TP14SpawnMobBarnacle
+  suffix: Trieste
+  name: barnacle spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Aliens/barnacle.rsi
+      state: barnacle
+  - type: ConditionalSpawner
+    prototypes:
+    - TP14MobSeaBarnacle

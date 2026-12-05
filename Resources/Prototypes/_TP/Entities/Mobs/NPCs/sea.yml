@@ -477,15 +477,67 @@
     baseWalkSpeed : 0.7
 
 - type: entity
-  parent: MobXenoSpitter
+  parent: MobGoliath
   id: TP14MobSeaBarnacle
   suffix: Trieste
-  name: sea barnacle
-  description: A heaving mass of coral and flesh, capable of spitting corrosive acid at it's prey.
+  name: barnacle
+  description: The sessile stage of a mimic's life cycle. One polyp can start a planetwide infestation!
   components:
+  - type: Sprite
+    sprite: _TP/Mobs/Aliens/barnacle.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: barnacle
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: overlay-eyes
+      shader: unshaded
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: barnacle
+        BaseUnshaded: overlay-eyes
+      Dead:
+        Base: barnacle
   - type: MovementSpeedModifier
     baseWalkSpeed : 0
     baseSprintSpeed: 0
+  - type: Physics
+    bodyType: Static
+  - type: NPCUseActionOnTarget
+    actionId: TP14ActionBarnacleGrab
+  - type: BarnacleGrab
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 10
+    animation: WeaponArcBite
+    refineResult:
+    - id: MaterialGoliathHide1
+      amount: 3
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+    offset: 0,0.25
+    color: "#FFFF33"
+
+- type: entity
+  parent: BaseAction
+  id: TP14ActionBarnacleGrab
+  name: "[color=red]Tongue Lash[/color]"
+  description: Lash out with your tongue and slowly reel in a target.
+  components:
+  - type: Action
+    raiseOnUser: true
+    useDelay: 10
+  - type: Sprite
+    sprite: _TP/Mobs/Aliens/barnacle.rsi
+    layers:
+    - state: barnacle
+  - type: TargetAction
+    range: 6
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:BarnacleGrabActionEvent
 
 - type: entity
   parent: [ TP14BaseMobSeaLandCreature, TP14BaseSimpleMob, BaseSlicingRefinable, MobNightVision ]
