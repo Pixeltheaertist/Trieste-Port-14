@@ -1,8 +1,3 @@
-# Wireless power transmitter / receiver pair.
-# Transmitters charge from a cable terminal; WirelessPowerSystem beams that charge to every
-# anchored receiver on the same channel, which outputs it onto HV cable. Set the channel with a multitool.
-# Sprites are placeholders borrowed from the tesla coil / grounding rod.
-
 - type: entity
   abstract: true
   id: TP14BaseWirelessPower
@@ -12,8 +7,8 @@
   components:
   - type: Appearance
   - type: Battery
-    netsync: false    # Charge changes every update; keep it off the network.
-    maxCharge: 500000 # Needs to buffer at least one second of transfer.
+    netsync: false    # Charge changes every update, so keep it off the network!
+    maxCharge: 500000
     startingCharge: 0
   - type: ExaminableBattery
   - type: WiresPanel
