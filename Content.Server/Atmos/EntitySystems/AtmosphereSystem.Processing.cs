@@ -261,7 +261,20 @@ namespace Content.Server.Atmos.EntitySystems
                 if (tile.Air == null)
                     return;
 
-                ShuntTileVolume(tile);
+                // TRIESTE: 
+                //  Drop immutable tiles before shunting, to prevent dev-mode crashes.
+                if (tile.Air.Immutable)
+                {
+                    tile.Air = null;
+                    tile.AirArchived = null;
+                    tile.ArchivedCycle = 0;
+                    tile.LastShare = 0f;
+                    tile.Hotspot = new Hotspot();
+                }
+                else
+                {
+                    ShuntTileVolume(tile);
+                }
                 NotifyDeviceTileChanged((ent.Owner, ent.Comp1, ent.Comp3), tile.GridIndices);
                 return;
             }
