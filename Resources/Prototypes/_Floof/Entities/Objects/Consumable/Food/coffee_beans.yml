@@ -1,0 +1,90 @@
+- type: entity
+  abstract: true
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: FoodCoffeeBeansBase
+  components:
+  - type: Item
+    size: Tiny
+    shape:
+    - 0,0,0,1
+    sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
+  - type: Sprite
+    sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: FoodCoffeeBeansBase
+  id: TP14CoffeeBeans
+  name: green coffee beans
+  description: A handful of raw, unroasted coffee beans.
+  components:
+  - type: Item
+    heldPrefix: produce-beans-light
+  - type: Sprite
+    state: produce-beans-light
+    color: "#B5C99A"
+
+- type: entity
+  parent: FoodCoffeeBeansBase
+  id: FoodCoffeeBeansRoastedLight
+  name: light roast coffee beans
+  description: A handful of lightly roasted coffee beans.
+  components:
+  - type: Item
+    heldPrefix: produce-beans-light
+  - type: Sprite
+    state: produce-beans-light
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeLight
+        Quantity: 15
+
+- type: entity
+  parent: FoodCoffeeBeansBase
+  id: FoodCoffeeBeansRoastedMedium
+  name: medium roast coffee beans
+  description: A handful of medium roasted coffee beans.
+  components:
+  - type: Item
+    heldPrefix: produce-beans-medium
+  - type: Sprite
+    state: produce-beans-medium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeMedium
+        Quantity: 15
+
+- type: entity
+  parent: FoodCoffeeBeansBase
+  id: FoodCoffeeBeansRoastedDark
+  name: dark roast coffee beans
+  description: A handful of dark roasted coffee beans.
+  components:
+  - type: Item
+    heldPrefix: produce-beans-dark
+  - type: Sprite
+    state: produce-beans-dark
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeDark
+        Quantity: 15
+
+- type: entity
+  parent: FoodCoffeeBeansBase
+  id: FoodCoffeeBeansBurnt
+  name: burnt coffee beans
+  description: A handful of coffee beans roasted far too long.
+  components:
+  - type: Item
+    heldPrefix: produce-beans-burnt
+  - type: Sprite
+    state: produce-beans-burnt
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundCoffeeBurnt
+        Quantity: 15

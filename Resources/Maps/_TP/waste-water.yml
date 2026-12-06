@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 293.0.1
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 11/01/2026 05:06:17
+  time: 12/06/2026 01:11:51
   entityCount: 49898
 maps:
 - 1
@@ -125291,175 +125291,175 @@ entities:
       parent: 2
       pos: -32.5,-62.5
     - type: LightningMarker
-      nextStrike: 11.806526
+      nextStrike: 5.201766
   - uid: 9404
     components:
     - type: Transform
       parent: 2
       pos: 59.5,-22.5
     - type: LightningMarker
-      nextStrike: 6.5847726
+      nextStrike: 11.898169
   - uid: 9405
     components:
     - type: Transform
       parent: 2
       pos: 18.5,-23.5
     - type: LightningMarker
-      nextStrike: 11.599967
+      nextStrike: 11.916714
   - uid: 9406
     components:
     - type: Transform
       parent: 2
       pos: 42.5,-8.5
     - type: LightningMarker
-      nextStrike: 10.622967
+      nextStrike: 10.927336
   - uid: 9521
     components:
     - type: Transform
       parent: 2
       pos: 66.5,5.5
     - type: LightningMarker
-      nextStrike: 8.340992
+      nextStrike: 6.1727343
   - uid: 9522
     components:
     - type: Transform
       parent: 2
       pos: -3.5,8.5
     - type: LightningMarker
-      nextStrike: 9.106066
+      nextStrike: 9.458103
   - uid: 9523
     components:
     - type: Transform
       parent: 2
       pos: -15.5,-24.5
     - type: LightningMarker
-      nextStrike: 11.022724
+      nextStrike: 4.6724997
   - uid: 9676
     components:
     - type: Transform
       parent: 2
       pos: -32.5,1.5
     - type: LightningMarker
-      nextStrike: 9.603102
+      nextStrike: 5.6419263
   - uid: 9677
     components:
     - type: Transform
       parent: 2
       pos: -27.5,-48.5
     - type: LightningMarker
-      nextStrike: 11.510307
+      nextStrike: 7.892758
   - uid: 9831
     components:
     - type: Transform
       parent: 2
       pos: 0.5,-47.5
     - type: LightningMarker
-      nextStrike: 10.5277405
+      nextStrike: 11.01215
   - uid: 11080
     components:
     - type: Transform
       parent: 2
       pos: -15.5,-71.5
     - type: LightningMarker
-      nextStrike: 11.7059555
+      nextStrike: 7.469863
   - uid: 11220
     components:
     - type: Transform
       parent: 2
       pos: 0.5,-88.5
     - type: LightningMarker
-      nextStrike: 9.792361
+      nextStrike: 8.628879
   - uid: 11222
     components:
     - type: Transform
       parent: 2
       pos: -28.5,-98.5
     - type: LightningMarker
-      nextStrike: 4.793337
+      nextStrike: 8.823692
   - uid: 11233
     components:
     - type: Transform
       parent: 2
       pos: 33.5,-119.5
     - type: LightningMarker
-      nextStrike: 9.659113
+      nextStrike: 8.525091
   - uid: 11369
     components:
     - type: Transform
       parent: 2
       pos: 88.5,-100.5
     - type: LightningMarker
-      nextStrike: 9.1523075
+      nextStrike: 9.854126
   - uid: 11371
     components:
     - type: Transform
       parent: 2
       pos: 99.5,-83.5
     - type: LightningMarker
-      nextStrike: 7.119624
+      nextStrike: 5.253689
   - uid: 11372
     components:
     - type: Transform
       parent: 2
       pos: 82.5,-63.5
     - type: LightningMarker
-      nextStrike: 4.1236076
+      nextStrike: 11.321676
   - uid: 11373
     components:
     - type: Transform
       parent: 2
       pos: 110.5,-64.5
     - type: LightningMarker
-      nextStrike: 7.4863777
+      nextStrike: 7.867038
   - uid: 11374
     components:
     - type: Transform
       parent: 2
       pos: 78.5,-35.5
     - type: LightningMarker
-      nextStrike: 11.725298
+      nextStrike: 10.493546
   - uid: 12355
     components:
     - type: Transform
       parent: 2
       pos: 45.5,-25.5
     - type: LightningMarker
-      nextStrike: 5.7984357
+      nextStrike: 7.4568152
   - uid: 12635
     components:
     - type: Transform
       parent: 2
       pos: 84.5,-0.5
     - type: LightningMarker
-      nextStrike: 8.232977
+      nextStrike: 5.5179076
   - uid: 12775
     components:
     - type: Transform
       parent: 2
       pos: 100.5,-10.5
     - type: LightningMarker
-      nextStrike: 4.6194515
+      nextStrike: 9.319704
   - uid: 15145
     components:
     - type: Transform
       parent: 2
       pos: 97.5,15.5
     - type: LightningMarker
-      nextStrike: 4.747592
+      nextStrike: 4.373597
   - uid: 15146
     components:
     - type: Transform
       parent: 2
       pos: 67.5,16.5
     - type: LightningMarker
-      nextStrike: 4.1785274
+      nextStrike: 10.539444
   - uid: 17832
     components:
     - type: Transform
       parent: 2
       pos: 100.5,-119.5
     - type: LightningMarker
-      nextStrike: 4.1611147
+      nextStrike: 6.4205484
 - proto: TP14SignDirectionalLadder
   entities:
   - uid: 49888

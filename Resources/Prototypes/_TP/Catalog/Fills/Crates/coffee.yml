@@ -9,9 +9,11 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: TP14BoxCoffeeFilter
-          amount: 2
-        - id: TP14BoxCoffeeBeans
+        - id: TP14BoxCoffeeBeansLight
+          amount: 1
+        - id: TP14BoxCoffeeBeansMedium
+          amount: 1
+        - id: TP14BoxCoffeeBeansDark
           amount: 1
         - id: TP14BoxInstantCoffee
           amount: 1
