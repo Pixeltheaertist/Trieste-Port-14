@@ -1,5 +1,3 @@
-# !! TRIESTE MODIFIED !! #
-
 - type: entity
   abstract: true
   parent: [SolutionFood, SolutionToolSmall, Clothing, BaseSlicingRefinable]
@@ -38,6 +36,9 @@
   parent: [ TemperatureProtectionMinimal, ClothingNeckBase ]
   id: ClothingScarfBase
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 1.025
+    coolingCoefficient: 0.5
   - type: Tag
     tags:
     - Scarf

@@ -5,6 +5,9 @@
   description: A thick vest with a rubbery, water-resistant shell.
   suffix: Chameleon
   components:
+    - type: TemperatureProtection # TRIESTE
+      heatingCoefficient: 1.1
+      coolingCoefficient: 0.1
     - type: Tag
       tags: [] # ignore "WhitelistChameleon" tag
     - type: Sprite

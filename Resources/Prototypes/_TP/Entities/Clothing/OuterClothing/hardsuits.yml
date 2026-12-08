@@ -40,14 +40,15 @@
     sprite: Clothing/OuterClothing/Hardsuits/abyssal.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Hardsuits/abyssal.rsi
-    equipDelay: 10 # i understand that its meant to be a large bulky suit but 20 seconds to put it on is excessive
+    equipDelay: 10 # I understand that its meant to be a large bulky suit, but 20 seconds to put it on is excessive
     unequipDelay: 10
   - type: PressureProtection
     highPressureMultiplier: 0.001
     lowPressureMultiplier: 1000
   - type: AbyssalSuit
   - type: TemperatureProtection
-    coefficient: 0.001 # top-end suit, kept as-is like upstream; was heatingCoefficient: 0.001 coolingCoefficient: 0.001
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
   - type: ExplosionResistance
     damageCoefficient: 0.4 # no idea how prevalent explosions will be in the trench so this may need to be tweaked
   - type: Armor

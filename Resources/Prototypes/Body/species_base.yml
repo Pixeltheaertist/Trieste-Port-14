@@ -157,8 +157,8 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
-  - type: JumpAbility # Trieste: Added.
-  - type: AutoEmote # Trieste: Added.
+  - type: JumpAbility # TRIESTE
+  - type: AutoEmote # TRIESTE
     emotes:
     - NaturalSneeze
     - NaturalCough
@@ -200,9 +200,10 @@
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
+    specificHeat: 42 # TRIESTE
   - type: TemperatureDamage
-    heatDamageThreshold: 316.15
-    coldDamageThreshold: 273.15
+    heatDamageThreshold: 325 # TRIESTE: '316.15'
+    coldDamageThreshold: 260 # TRIESTE: '273.15'
     coldDamage:
       types:
         Cold: 0.1 #per second, scales with temperature & other constants

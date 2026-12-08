@@ -105,7 +105,7 @@
   - type: Vocal
     emoteSounds: TP14EmoteSoundsJellid
   - type: TemperatureProtection
-    coefficient: 0.0
+    coolingCoefficient: 0.0
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

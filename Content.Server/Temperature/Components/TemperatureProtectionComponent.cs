@@ -6,11 +6,19 @@ namespace Content.Server.Temperature.Components;
 [Access(typeof(TemperatureSystem))]
 public sealed partial class TemperatureProtectionComponent : Component
 {
+    // TRIESTE - Separate heating/cooling coefficients restored.
     /// <summary>
-    ///     Multiplier for the transferred heat when heating up or cooling down.
+    ///     Multiplier for the transferred heat when heating up
     /// </summary>
     [DataField]
-    public float Coefficient = 1.0f;
+    public float HeatingCoefficient = 1.0f;
+
+    /// <summary>
+    ///     Multiplier for the transferred heat when cooling down
+    /// </summary>
+    [DataField]
+    public float CoolingCoefficient = 1.0f;
+    // TRIESTE - end
 }
 
 /// <summary>

@@ -298,6 +298,9 @@
   name: fire helmet
   description: An atmos tech's best friend. Provides some heat resistance and looks cool.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 0.5
+    coolingCoefficient: 0.8
   - type: Sprite
     sprite: Clothing/Head/Helmets/firehelmet.rsi
   - type: ToggleableVisuals
@@ -341,6 +344,9 @@
   name: atmos fire helmet
   description: An atmos fire helmet, able to keep the user cool in any situation.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 0.3
+    coolingCoefficient: 0.8
   - type: Sprite
     sprite: Clothing/Head/Helmets/atmos_firehelmet.rsi
   - type: ToggleableVisuals
