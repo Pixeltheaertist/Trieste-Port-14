@@ -49,6 +49,9 @@
   name: fire suit
   description: A suit that helps protect against hazardous temperatures.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 0.005
+    coolingCoefficient: 0.05
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/fire.rsi
   - type: Clothing
@@ -78,6 +81,9 @@
   name: atmos fire suit
   description: An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.05
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/atmos_firesuit.rsi
   - type: Clothing

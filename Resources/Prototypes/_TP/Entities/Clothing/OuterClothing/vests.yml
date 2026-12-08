@@ -25,7 +25,8 @@
       - state: equipped-OUTERCLOTHING-unshaded
         shader: shaded
   - type: TemperatureProtection
-    coefficient: 0.6 # TemperatureProtection tier (winter-coat level); was heatingCoefficient: 1.1 coolingCoefficient: 0.3
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.3
   - type: Tag
     tags:
     - HiViz

@@ -4,6 +4,9 @@
   name: winter coat
   description: A heavy, water resistant jacket for those cold days on the platform.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
   - type: Sprite
     sprite: Clothing/OuterClothing/WinterCoats/coat.rsi
   - type: Clothing

@@ -323,6 +323,9 @@
   name: red flannel jacket
   description: An old fashioned red flannel jacket for space autumn.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 1.0
+    coolingCoefficient: 0.3
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/flannel_jacket.rsi
     layers:
@@ -357,6 +360,9 @@
   name: blue flannel jacket
   description: An old fashioned blue flannel jacket for space autumn.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 1.0
+    coolingCoefficient: 0.3
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/flannel_jacket.rsi
     layers:
@@ -391,6 +397,9 @@
   name: green flannel jacket
   description: An old fashioned green flannel jacket for space autumn.
   components:
+  - type: TemperatureProtection # TRIESTE
+    heatingCoefficient: 1.0
+    coolingCoefficient: 0.3
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/flannel_jacket.rsi
     layers:

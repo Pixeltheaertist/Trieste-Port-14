@@ -190,7 +190,9 @@
   abstract: true
   components:
   - type: AtmosExposed
+    exposedArea: 1    # TRIESTE
   - type: Temperature
+    specificHeat: 42  # TRIESTE
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
