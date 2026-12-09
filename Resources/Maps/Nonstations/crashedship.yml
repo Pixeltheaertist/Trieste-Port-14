@@ -41,9 +41,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: LoadedMap
@@ -13811,7 +13809,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13834,7 +13832,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13857,7 +13855,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13880,7 +13878,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13903,7 +13901,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13926,7 +13924,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13949,7 +13947,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13972,7 +13970,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -13995,7 +13993,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14018,7 +14016,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14041,7 +14039,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14064,7 +14062,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14087,7 +14085,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14110,7 +14108,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -14133,7 +14131,7 @@ entities:
         scanner-body: !type:ContainerSlot
           showEnts: True
           occludes: True
-          ent: invalid
+          ent: null
         beakerSlot: !type:ContainerSlot
           showEnts: False
           occludes: True

@@ -57,6 +57,7 @@
   - type: ContainerContainer
     containers:
       Artifact: !type:ContainerSlot
+      Nuke: !type:ContainerSlot
   - type: Anchorable
     flags:
     - Anchorable
@@ -91,6 +92,7 @@
     range: 10
     sound:
       path: /Audio/_TP/Artifactcore/Artifactinactive.ogg
+
 # Nuclear Reactor
 # This is SOLELY for the Settler Outpost, since they shouldn't have to constantly worry about power.
 # Easily powers an outpost for a long time without needing a refuel.
@@ -213,8 +215,9 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
+# Keep this unparented from the normal RTG, ya nerds.
 - type: entity
-  parent: GeneratoradvRTG
+  parent: BaseGenerator
   id: GeneratoradvRTGDamaged
   name: damaged Advanced RTG
   description: An advanced radioisotope generator specially made by Trieste's engineers for long-term power supply. This one has damaged shielding.
@@ -222,6 +225,14 @@
   components:
   - type: PowerSupplier
     supplyRate: 15000
+  - type: AmbientSound
+    range: 10
+    sound:
+      path: /Audio/Ambience/Objects/buzzing.ogg
+  - type: GuideHelp
+    guides:
+    - RTG
+    - Power
   - type: Sprite
     sprite: _TP/Structures/Power/advrtg.rsi
     layers:

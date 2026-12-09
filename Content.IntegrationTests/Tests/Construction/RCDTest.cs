@@ -211,14 +211,14 @@ public sealed class RCDTest : InteractionTest
         Assert.That(initialCharges - settingDeconstructTile.Cost, Is.EqualTo(newCharges), "RCD has wrong amount of charges after deconstructing something.");
         initialCharges = newCharges;
 
-        // Deconstruct the lattice.
+        // TRIESTE: Lattice was made indestructible, so we refuse it.
         await Interact(null, pWest);
         await RunSeconds(settingDeconstructLattice.Delay + 1); // wait for the deconstruction to finish
-        await AssertTile(null, FromServer(pWest));
+        await AssertTile(Lattice, FromServer(pWest));
 
-        // Check that the cost of the deconstruction was subtracted from the current charges.
+        // Check that the refused deconstruction did not cost us any charges.
         newCharges = sCharges.GetCurrentCharges(ToServer(rcd));
-        Assert.That(initialCharges - settingDeconstructLattice.Cost, Is.EqualTo(newCharges), "RCD has wrong amount of charges after deconstructing something.");
+        Assert.That(initialCharges, Is.EqualTo(newCharges), "RCD has wrong amount of charges after failing to deconstruct something.");
 
         // Wait for the visual effect to disappear.
         await RunSeconds(3);

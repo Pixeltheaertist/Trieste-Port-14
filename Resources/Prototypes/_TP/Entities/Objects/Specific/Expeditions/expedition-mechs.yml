@@ -6,6 +6,9 @@
   components:
   - type: Organ
     category: HandLeft
+  - type: Sprite
+    sprite: _TP/Expeditionary/Mech/rotund.rsi
+    state: stepfather
   - type: HandOrgan
     handID: left
     data:
@@ -22,6 +25,9 @@
   components:
   - type: Organ
     category: HandRight
+  - type: Sprite
+    sprite: _TP/Expeditionary/Mech/rotund.rsi
+    state: stepfather
   - type: HandOrgan
     handID: right
     data:
@@ -37,10 +43,6 @@
   name: Rotund Stepfather
   description: A rugged deep-sea mining unit, designed to work in tandem with a Pilot. The onboard AI operates the primary clamp while the pilot operates the modules.
   components:
-  - type: ContainerFill
-    containers:
-      mech-battery-slot:
-      - PowerCellHyper
   - type: Sprite
     drawdepth: Mobs
     noRot: true
@@ -226,6 +228,9 @@
       HandLeft: TP14OrganBaseMechLeftHand
   - type: EntityTableContainerFill
     containers:
+      mech-battery-slot: !type:AllSelector
+        children:
+        - id: PowerCellHyper
       body_organs: !type:AllSelector
         children:
         - id: TP14OrganBaseMechLeftHand

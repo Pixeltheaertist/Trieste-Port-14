@@ -44,7 +44,8 @@ namespace Content.IntegrationTests.Tests
         private static readonly string[] NoSpawnMaps =
         {
             "CentComm",
-            "Dart"
+            "Dart",
+            "TP14GameMapWasteWater",    // TRIESTE
         };
 
         private static readonly string[] Grids =
@@ -69,6 +70,10 @@ namespace Content.IntegrationTests.Tests
             {"/Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml", ["RubberStampSyndicate"]},
             {"/Maps/Shuttles/ShuttleEvent/cruiser.yml", ["ShuttleGunPerforator"]},
             {"/Maps/Shuttles/ShuttleEvent/instigator.yml", ["ShuttleGunFriendship"]},
+            // TRIESTE: Start
+            {"/Maps/Shuttles/TP/corsair.yml", ["ShuttleGunPerforator"]},
+            {"/Maps/Shuttles/TP/solgovrescuecraft.yml", ["ShuttleGunSvalinnMachineGun"]},
+            // TRIESTE: End
         };
 
         /// <summary>
@@ -96,7 +101,11 @@ namespace Content.IntegrationTests.Tests
             .ToArray();
 
         private static readonly string[] GameMaps = GameDataScrounger.PrototypesOfKind<GameMapPrototype>().Where(x => x != PoolManager.TestMap).ToArray();
-        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml");
+
+        // TRIESTE: We gnore the 'obsolete' archived maps.
+        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml")
+            .Where(p => !p.ToString().StartsWith("/Maps/_TP/OBSOLETE/"))
+            .ToArray();
         private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/Shuttles", "*.yml");
 
         private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";

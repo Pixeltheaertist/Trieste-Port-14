@@ -14,6 +14,8 @@
   - type: ContainerContainer
     containers:
       fryer_slots: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
   - type: DeepFryer
   - type: ExaminableSolution
     solution: solution

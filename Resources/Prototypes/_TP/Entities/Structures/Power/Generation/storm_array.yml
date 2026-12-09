@@ -92,6 +92,7 @@
   - type: Temperature
     temperature: 243.15
     specificHeat: 42
+    heatCapacity: 9187.5
   - type: TemperatureDamage
     heatDamageThreshold: 500
     coldDamageThreshold: -9999 # Doesn't take damage from cold

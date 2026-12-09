@@ -60,7 +60,7 @@
   description: A propeller that allows a craft to hover in atmospheric conditions. Essential for in-atmosphere flight.
   components:
   - type: Machine
-    board: TP14AtmosphericThrusterMachineCircuitboard
+    board: TP14LargePropellerMachineCircuitboard
   - type: AtmosphericThruster
   - type: AmbientSound
     enabled: false

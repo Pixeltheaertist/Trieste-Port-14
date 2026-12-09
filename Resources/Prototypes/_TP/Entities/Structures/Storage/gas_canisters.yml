@@ -42,7 +42,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: WaterCanisterBroken
-  suffix: Trieste, Engineering, Destroyed
+  suffix: Trieste
   name: broken water canister
   components:
   - type: Sprite
@@ -53,7 +53,7 @@
   parent: GasCanister
   id: TP14EngiCanister
   name: Engineering Secure Sell Canister
-  suffix: Trieste, Engineering
+  suffix: Trieste
   description: A secure canister for the sale of gasses
   components:
   - type: OverrideSell
@@ -93,7 +93,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: EngiCanisterBroken
-  suffix: Trieste, Engineering, Destroyed
+  suffix: Trieste
   name: broken engineering canister
   components:
   - type: Sprite

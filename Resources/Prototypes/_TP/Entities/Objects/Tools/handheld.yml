@@ -36,3 +36,7 @@
         type: CommunicationsConsoleBoundUserInterface
   - type: Computer
     board: CommsComputerCircuitboard
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+      board: !type:Container

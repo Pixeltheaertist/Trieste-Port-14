@@ -83,6 +83,7 @@
   - ThermomachineFreezerMachineCircuitBoard
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
+  - JellidPortableScrubberMachineCircuitBoard # TRIESTE
   - SolarControlComputerCircuitboard
   - SolarTrackerElectronics
   - GasRecyclerMachineCircuitboard
@@ -93,5 +94,5 @@
   - TelecomServerCircuitboard
   - SMESAdvancedMachineCircuitboard
   - HolopadMachineCircuitboard
-  - TP14WirelessPowerTransmitterMachineCircuitboardRecipe # TP
-  - TP14WirelessPowerReceiverMachineCircuitboardRecipe # TP
+  - TP14WirelessPowerTransmitterMachineCircuitboardRecipe # TRIESTE
+  - TP14WirelessPowerReceiverMachineCircuitboardRecipe # TRIESTE

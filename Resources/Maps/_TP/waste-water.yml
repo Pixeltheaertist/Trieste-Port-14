@@ -60,6 +60,8 @@ entities:
     - type: Transform
       parent: 1
       pos: -36,60
+    - type: BecomesStation
+      id: WasteWater
     - type: MapGrid
       chunks:
         0,0:

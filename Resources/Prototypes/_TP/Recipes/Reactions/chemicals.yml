@@ -42,6 +42,7 @@
 - type: reaction
   id: OilRefinementStage5
   maxTemp: 100
+  priority: 1
   reactants:
     HyperRefinedOil:
       amount: 1
