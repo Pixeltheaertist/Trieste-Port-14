@@ -1,4 +1,5 @@
 using Content.Server._TP.Bells.Systems;
+using Content.Server._TP.Maps;
 using Content.Server._TP.StationEvents.Components;
 using Content.Server.Administration.Logs;
 using Content.Server.Audio;
@@ -41,6 +42,7 @@ public sealed partial class FlashStormRule : StationEventSystem<FlashStormRuleCo
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private BellSystem _bell = default!;
+    [Dependency] private TriesteSystem _trieste = default!;
 
     protected override void Started(Entity<FlashStormRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
@@ -131,15 +133,6 @@ public sealed partial class FlashStormRule : StationEventSystem<FlashStormRuleCo
         // Same for the bell: always unlock it, even if the weather below fails.
         _bell.EndStormLockdown();
 
-        if (!_protoMan.TryIndex(rule.Comp.NormalWeather, out var normalWeather))
-            return;
-
-        if (!normalWeather.HasComp<WeatherStatusEffectComponent>(_factory))
-        {
-            Log.Error("Weather prototype not found!");
-            return;
-        }
-
         var mapIds = new HashSet<MapId>();
         var query = EntityQueryEnumerator<WeatherStatusEffectComponent>();
         while (query.MoveNext(out var target, out _))
@@ -149,6 +142,15 @@ public sealed partial class FlashStormRule : StationEventSystem<FlashStormRuleCo
 
         foreach (var mapId in mapIds)
         {
+            // No normal weather set means each map goes back to its own (its Trieste stormWeather).
+            var normalWeather = rule.Comp.NormalWeather ?? _trieste.GetDefaultWeather(mapId);
+            if (!_protoMan.TryIndex(normalWeather, out var normalProto)
+                || !normalProto.HasComp<WeatherStatusEffectComponent>(_factory))
+            {
+                Log.Error($"Weather prototype {normalWeather} not found!");
+                continue;
+            }
+
             _weather.TrySetWeather(mapId, normalWeather, out _, TimeSpan.FromMinutes(99999));
             Log.Debug("Weather set");
         }

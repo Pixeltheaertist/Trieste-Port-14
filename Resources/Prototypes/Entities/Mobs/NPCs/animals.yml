@@ -1723,6 +1723,8 @@
       task: SimpleHostileCompound
   - type: Puller
     needsHands: false
+  - type: TemperatureProtection # TRIESTE
+    coolingCoefficient: 0.0
 
 - type: entity
   name: reindeer doe

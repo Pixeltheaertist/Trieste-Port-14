@@ -17,7 +17,6 @@
       max: 60
   - type: FlashStormRule
     stormWeather: "WeatherStorm"
-    normalWeather: "WeatherRain"
 
 - type: entity
   id: TP14RainClear
@@ -36,7 +35,6 @@
       max: 10
   - type: WeatherChangeRule
     targetWeather: "WeatherClear"
-    returnWeather: "WeatherRain"
     lightning: false
     sunlight: true # This right here breaks the fabric reality in a couple of interesting ways, so that's fun.
 
@@ -57,7 +55,6 @@
       max: 15
   - type: WeatherChangeRule
     targetWeather: "WeatherCloudStorm"
-    returnWeather: "WeatherRain"
     lightning: true
 
 # Mass Migration triggers a scaled-up version of DrifterMigration, spawning 3-4x as many drifters.
@@ -85,8 +82,6 @@
     - id: TP14DrifterTimedSpawner
       prob: 0.8
   - type: WeatherChangeRule
-    targetWeather: "WeatherRain"
-    returnWeather: "WeatherRain"
     lightning: true
     sunlight: true
     sunlightColor: "#EE4B2B"

@@ -3,6 +3,7 @@ using Content.Server._TP.Falling.Components;
 using Content.Server._TP.Falling.Events;
 using Content.Server._TP.Ladder;
 using Content.Server.Popups;
+using Content.Shared._TP.Maps.Components;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Climbing.Systems;
 using Content.Shared.Damage;

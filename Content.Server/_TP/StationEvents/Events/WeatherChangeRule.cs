@@ -1,3 +1,4 @@
+using Content.Server._TP.Maps;
 using Content.Server._TP.StationEvents.Components;
 using Content.Server.StationEvents.Events;
 using Content.Shared._TP.Weather;
@@ -26,25 +27,20 @@ public sealed partial class WeatherChangeRule : StationEventSystem<WeatherChange
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private TriesteSystem _trieste = default!;
 
     protected override void Started(Entity<WeatherChangeRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
         base.Started(ent, ref args);
 
-        if (!_protoMan.TryIndex(ent.Comp1.TargetWeather, out var targetWeather))
-            return;
-
-        if (!targetWeather.HasComp<WeatherStatusEffectComponent>(_factory))
-        {
-            Log.Error("Weather entity not found!");
-            return;
-        }
-
         // Collect the maps first: TrySetWeather adds/removes weather status effect entities,
         // which would modify the collection we're enumerating.
         foreach (var (mapId, mapUid) in GetWeatherMaps())
         {
-            _weather.TrySetWeather(mapId, targetWeather, out _, TimeSpan.FromMinutes(99999));
+            // No target weather means the event keeps the map's normal weather (e.g. only adds sunlight).
+            var targetWeather = ent.Comp1.TargetWeather ?? _trieste.GetDefaultWeather(mapId);
+            if (IsWeather(targetWeather))
+                _weather.TrySetWeather(mapId, targetWeather, out _, TimeSpan.FromMinutes(99999));
 
             if (ent.Comp1.Sunlight)
             {
@@ -86,20 +82,16 @@ public sealed partial class WeatherChangeRule : StationEventSystem<WeatherChange
         base.Ended(rule, ref args);
 
 
-        if (!_protoMan.TryIndex(rule.Comp.ReturnWeather, out var returnWeather))
-            return;
-
-        if (!returnWeather.HasComp<WeatherStatusEffectComponent>(_factory))
-        {
-            Log.Error("Weather entity not found!");
-            return;
-        }
-
         // See Started: collect first, then change the weather.
         foreach (var (mapId, mapUid) in GetWeatherMaps())
         {
-            _weather.TrySetWeather(mapId, returnWeather, out _, TimeSpan.FromMinutes(99999));
-            Log.Info("Weather set");
+            // No return weather means each map goes back to its own normal weather.
+            var returnWeather = rule.Comp.ReturnWeather ?? _trieste.GetDefaultWeather(mapId);
+            if (IsWeather(returnWeather))
+            {
+                _weather.TrySetWeather(mapId, returnWeather, out _, TimeSpan.FromMinutes(99999));
+                Log.Info("Weather set");
+            }
 
             if (!rule.Comp.Sunlight)
                 continue;
@@ -120,6 +112,15 @@ public sealed partial class WeatherChangeRule : StationEventSystem<WeatherChange
                 thunder.Cleared = false;
             }
         }
+    }
+
+    private bool IsWeather(EntProtoId weather)
+    {
+        if (_protoMan.TryIndex(weather, out var proto) && proto.HasComp<WeatherStatusEffectComponent>(_factory))
+            return true;
+
+        Log.Error($"Weather prototype {weather} not found!");
+        return false;
     }
 
     /// <summary>
