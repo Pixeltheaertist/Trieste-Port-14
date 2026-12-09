@@ -1,0 +1,147 @@
+- type: entity
+  id: TP14Wreath
+  suffix: Trieste, Holidays
+  name: holiday wreath
+  description: A simple green plastic wreath, it has fake berries on it.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: Physics
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _TP/Structures/Decoration/Holidays/wreath.rsi
+    state: wreath
+    drawdepth: WallMountedItems
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,0.35,0.4,0.5"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+
+- type: entity
+  parent: TP14Wreath
+  id: TP14WreathBlank
+  name: wreath
+  description: A simple green plastic wreath, it's hardly jolly.
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Decoration/Holidays/wreath.rsi
+    state: wreath-blank
+
+
+# LIGHTS #
+
+- type: entity
+  parent: PoweredSmallLightEmpty
+  id: TP14HolidayLightsEmpty
+  name: holiday lights
+  suffix: Trieste, Holidays, Empty
+  description: "A light fixture. Draws power and produces light when equipped with a light bulb."
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Decoration/Holidays/holiday-lights.rsi
+    offset: 0,0.5
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: base
+    - map: ["enum.PoweredLightLayers.Glow"]
+      state: overlay
+      shader: unshaded
+      visible: false
+  - type: AmbientSound
+    enabled: false
+  - type: PointLight
+    enabled: false
+    offset: 0,-1
+  - type: ContainerContainer
+    containers:
+      light_bulb: !type:ContainerSlot
+  - type: PoweredLight
+    bulb: Bulb
+  - type: SpookyPoweredLight
+  - type: ApcPowerReceiver
+  - type: ExtensionCableReceiver
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: SmartLight
+  - type: WirelessNetwork
+    range: 200
+  - type: Appearance
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      empty: base
+      off: base
+      on: base
+      broken: base
+      burned: base
+  - type: DeviceLinkSink
+    ports:
+      - On
+      - Off
+      - Toggle
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 2
+    popupText: powered-light-component-burn-hand
+
+- type: entity
+  parent: TP14HolidayLightsEmpty
+  id: TP14HolidayLightsFull
+  suffix: "Trieste, Holiday"
+  components:
+  - type: PointLight
+    radius: 2
+    energy: 1
+    softness: 0.5
+
+- type: entity
+  parent: TP14HolidayLightsFull
+  id: TP14HolidayLightsFullRed
+  suffix: "Trieste, Holiday, Red"
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalRed
+  - type: PointLight
+    color: "#fb4747"
+
+- type: entity
+  parent: TP14HolidayLightsFull
+  id: TP14HolidayLightsFullGreen
+  suffix: "Trieste, Holiday, Green"
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalGreen
+  - type: PointLight
+    color: "#52ff39"
+
+- type: entity
+  parent: TP14HolidayLightsFull
+  id: TP14HolidayLightsFullBlue
+  suffix: "Trieste, Holiday, Blue"
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalBlue
+  - type: PointLight
+    color: "#39a1ff"
+
+- type: entity
+  parent: TP14HolidayLightsFull
+  id: TP14HolidayLightsFullYellow
+  suffix: "Trieste, Holiday, Yellow"
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalYellow
+  - type: PointLight
+    color: "#ffde46"

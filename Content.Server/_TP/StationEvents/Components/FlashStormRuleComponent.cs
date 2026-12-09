@@ -13,9 +13,9 @@ public sealed partial class FlashStormRuleComponent : Component
    [DataField(required: true)]
    public EntProtoId StormWeather = "WeatherStorm";
 
-   // The weather it will revert to at the end of the storm
-   [DataField(required: true)]
-   public EntProtoId NormalWeather = "WeatherRain";
+   // The weather it will revert to at the end of the storm. Null returns each map to its normal weather (its Trieste stormWeather).
+   [DataField]
+   public EntProtoId? NormalWeather;
 
    [DataField("flickering")]
    public bool Flickering;

@@ -2,6 +2,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._TP.Light;
 using Content.Server.Light.EntitySystems;
 using Content.Shared._TP.Light;
+using Content.Shared._TP.Maps.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Light.Components;
 using Robust.Shared.GameObjects;
