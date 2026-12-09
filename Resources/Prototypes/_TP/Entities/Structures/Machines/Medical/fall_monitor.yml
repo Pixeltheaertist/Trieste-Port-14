@@ -18,6 +18,11 @@
   - type: EncryptionKeyHolder
     keysExtractionMethod: Prying
     keySlots: 4
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      key_slots: !type:Container
   - type: Machine
     board: TP14FallMonitorCircuitboard
   - type: WiresPanel

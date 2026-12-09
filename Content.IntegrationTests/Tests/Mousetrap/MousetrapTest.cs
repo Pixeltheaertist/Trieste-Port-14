@@ -3,12 +3,15 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.NUnit.Constraints;
 using Content.IntegrationTests.Tests.Movement;
 using Content.Server.NPC.HTN;
+using Content.Shared.Atmos;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mousetrap;
+using Content.Shared.Temperature.Components;
+using Content.Shared.Temperature.Systems;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
@@ -36,7 +39,13 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
     public async Task MouseMoveOverTest()
     {
         // Make sure the mouse doesn't have any AI active
-        await Server.WaitPost(() => SEntMan.RemoveComponent<HTNComponent>(SPlayer));
+        await Server.WaitPost(() =>
+        {
+            SEntMan.RemoveComponent<HTNComponent>(SPlayer);
+            // TRIESTE: We reset the temperature so it doesn't skew results.
+            var temp = SEntMan.GetComponent<TemperatureComponent>(SPlayer);
+            SEntMan.System<SharedTemperatureSystem>().ChangeHeat(SPlayer, (Atmospherics.T20C - temp.Temperature) * temp.HeatCapacity, ignoreHeatResistance: true);
+        });
 
         // Spawn a mouse trap
         await SpawnTarget(MousetrapProtoId);

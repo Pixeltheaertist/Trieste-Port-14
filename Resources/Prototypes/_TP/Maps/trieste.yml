@@ -5,7 +5,7 @@
   minPlayers: 0
   stations:
     Trieste:
-      stationProto: TP14StandardSolGovStation
+      stationProto: TP14StandardSolGovStationNoEvac # TEMP
       components:
         - type: StationNameSetup
           mapNameTemplate: "Trieste Port"
@@ -42,4 +42,3 @@
             CargoTechnician: [ 2, 3 ]
             # Citizen
             Passenger: [ -1, -1 ]
-            Chaplain: [ 1, 1 ]

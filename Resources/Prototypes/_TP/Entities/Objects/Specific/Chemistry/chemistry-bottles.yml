@@ -4,7 +4,7 @@
   suffix: Trieste, arcryox
   components:
   - type: Label
-    currentLabel: reagent-name-arcryox
+    localizedLabel: reagent-name-arcryox
   - type: Solution
     solution:
       reagents:

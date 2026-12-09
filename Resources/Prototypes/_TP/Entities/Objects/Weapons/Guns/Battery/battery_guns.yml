@@ -50,6 +50,9 @@
     fireRate: 3
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: ContainerContainer
+    containers:
+      battery_slot: !type:ContainerSlot
   # Add magazine slot for power cells
   - type: ItemSlots
     slots:

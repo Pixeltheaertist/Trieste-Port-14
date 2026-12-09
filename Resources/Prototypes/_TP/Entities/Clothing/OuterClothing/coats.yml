@@ -90,6 +90,10 @@
   - type: ToggleableClothing
     clothingPrototype: TP14ClothingHeadHatHoodRainSlicker
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:ContainerSlot
 
 
 - type: entity

@@ -114,7 +114,11 @@
     node: bombHarpoon
   - type: Sprite
     sprite: _TP/Objects/Weapons/Guns/Projectiles/explosive_harpoons.rsi
-    state: explosive
+    layers:
+    - state: explosive
+    - state: solution1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
   - type: CartridgeAmmo
     proto: HarpoonBombBullet
     deleteOnSpawn: true

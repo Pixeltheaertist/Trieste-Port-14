@@ -3,6 +3,7 @@
   name: tp-department-AA
   description: tp-department-AA-description
   editorHidden: true
+  primary: false
   color: "#A46106"
   roles:
   - Captain
@@ -47,6 +48,7 @@
 
 - type: department
   id: TP14DepartmentExpeditions
+  primary: false
   name: department-Expeditions-name
   description: department-Expeditions-desc
   color: "#846DCF"

@@ -4,7 +4,7 @@
   id: JugCornoil
   components:
   - type: Label
-    currentLabel: Corn Oil
+    localizedLabel: reagent-name-cornoil
   - type: Solution
     solution:
       reagents:

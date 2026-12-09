@@ -160,7 +160,6 @@ entities:
         chunkSize: 4
     - type: GasTileOverlay
     - type: RadiationGridResistance
-    - type: TrenchPlatform
 - proto: AirCanister
   entities:
   - uid: 24

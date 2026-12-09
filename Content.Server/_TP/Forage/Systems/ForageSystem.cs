@@ -1,3 +1,4 @@
+using Content.Server._TP.Forage.Components;
 using Content.Server.Destructible;
 using Content.Shared._TP.Forage;
 using Content.Shared.EntityTable;
@@ -5,14 +6,12 @@ using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
 using Content.Shared.Tag;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
-namespace Content.Server._TP.Forage;
+namespace Content.Server._TP.Forage.Systems;
 
 public sealed partial class ForageSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private DestructibleSystem _destructible = default!;
     [Dependency] private TagSystem _tagSystem = default!;
@@ -21,21 +20,14 @@ public sealed partial class ForageSystem : EntitySystem
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
 
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ForageComponent, ActivateInWorldEvent>(OnActivate);
-        SubscribeLocalEvent<ForageComponent, ComponentInit>(OnInit);
-    }
-
-    private void OnInit(Entity<ForageComponent> ent, ref ComponentInit args)
+    [SubscribeLocalEvent]
+    private void OnMapInit(Entity<ForageComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.LastForagedTime = -ent.Comp.RegrowTime;
         UpdateAppearance(ent, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnActivate(Entity<ForageComponent> forageable, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex)

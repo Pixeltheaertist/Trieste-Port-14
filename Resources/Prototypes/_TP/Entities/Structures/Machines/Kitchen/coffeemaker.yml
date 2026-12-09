@@ -16,6 +16,8 @@
     containers:
       Beaker: !type:ContainerSlot
       Basket: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
   - type: Fixtures
     fixtures:
       fix1:

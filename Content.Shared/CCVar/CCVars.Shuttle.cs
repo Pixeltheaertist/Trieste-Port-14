@@ -168,9 +168,10 @@ public sealed partial class CCVars
 
     /// <summary>
     ///     Whether the emergency shuttle is enabled or should the round just end.
+    ///     TODO TRIESTE: Disabled for now.
     /// </summary>
     public static readonly CVarDef<bool> EmergencyShuttleEnabled =
-        CVarDef.Create("shuttle.emergency", true, CVar.SERVERONLY);
+        CVarDef.Create("shuttle.emergency", false, CVar.SERVERONLY);
 
     /// <summary>
     ///     The percentage of time passed from the initial call to when the shuttle can no longer be recalled.

@@ -2193,10 +2193,6 @@ entities:
     - type: Transform
       pos: 5.455428,20.672882
       parent: 1
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
     - type: ContainerContainer
       containers:
         storagebase: !type:Container
@@ -2213,8 +2209,7 @@ entities:
         79:
           position: 0,0
           _rotation: South
-    - type: ActiveUserInterface
-- proto: BoxMagazineLightRifle
+- proto: BoxMagazine
   entities:
   - uid: 80
     components:
@@ -2248,12 +2243,7 @@ entities:
           - 82
           - 83
           - 84
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
-    - type: ActiveUserInterface
-- proto: BoxMesonScanners
+- proto: BoxCardboard
   entities:
   - uid: 85
     components:
@@ -2307,7 +2297,7 @@ entities:
           - 87
           - 88
           - 91
-- proto: BoxTearGas
+- proto: BoxCardboard
   entities:
   - uid: 95
     components:
