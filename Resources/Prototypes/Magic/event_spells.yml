@@ -32,7 +32,7 @@
     - state: base
   - type: InstantAction
     event: !type:RandomGlobalSpawnSpellEvent
-      makeSurvivorAntagonist: true
+      makeSurvivorAntagonist: false # TRIESTE
       spawns:
       - id: WeaponPistolViper
         orGroup: Guns
@@ -181,7 +181,7 @@
     - state: magicmissile
   - type: InstantAction
     event: !type:RandomGlobalSpawnSpellEvent
-      makeSurvivorAntagonist: true
+      makeSurvivorAntagonist: false # TRIESTE
       spawns:
       - id: SpawnSpellbook
         orGroup: Magics
