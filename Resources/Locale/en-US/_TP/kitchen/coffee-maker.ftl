@@ -2,6 +2,7 @@ coffee-maker-verb-enable = Brew Coffee
 
 coffee-maker-message-no-beaker = A metal Pitcher is required
 coffee-maker-message-no-basket = A grounds basket is required
+coffee-maker-message-beaker-full = The container is already full
 
 coffee-maker-message-unpowered = The {$entity} is unpowered!
 
