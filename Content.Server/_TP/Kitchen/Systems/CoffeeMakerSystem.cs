@@ -5,6 +5,7 @@ using Content.Shared._TP.Kitchen.Prototypes;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Tag;
@@ -131,6 +132,13 @@ public sealed partial class CoffeeMakerSystem : EntitySystem
             return false;
         }
 
+        if (_solution.TryGetRefillableSolution(beakerContainer.ContainedEntities[0], out _, out var beakerSolution)
+            && beakerSolution.AvailableVolume <= 0)
+        {
+            _popup.PopupEntity(Loc.GetString("coffee-maker-message-beaker-full"), user, user);
+            return false;
+        }
+
         if (!_container.TryGetContainer(ent.Owner, "Basket", out var basketContainer) || basketContainer.ContainedEntities.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("coffee-maker-message-no-basket"), user, user);
@@ -199,6 +207,7 @@ public sealed partial class CoffeeMakerSystem : EntitySystem
                     continue;
 
                 var quality = GetQuality(basketEnt);
+                var outputs = new List<ReagentQuantity>();
 
                 foreach (var reagent in basketSolution.Value.Comp.Solution.Contents.ToArray())
                 {
@@ -210,23 +219,30 @@ public sealed partial class CoffeeMakerSystem : EntitySystem
 
                     if (recipe == null)
                     {
-                        _solution.TryAddReagent(beakerSolution.Value, reagent, out _);
+                        outputs.Add(reagent);
                         continue;
                     }
 
                     // ReSharper disable EnforceForeachStatementBraces, EnforceIfStatementBraces
                     // I'm not gonna expand this code with braces, fuck you rider
                     foreach (var (output, amount) in recipe.Outputs)
-                        _solution.TryAddReagent(beakerSolution.Value, new ReagentId(output, null), reagent.Quantity * amount, out _);
+                        outputs.Add(new ReagentQuantity(output, reagent.Quantity * amount));
 
                     if (recipe.Quality?.GetValueOrDefault(quality) is { } qualityOutputs)
                         foreach (var (output, amount) in qualityOutputs)
-                            _solution.TryAddReagent(beakerSolution.Value, new ReagentId(output, null), reagent.Quantity * amount, out _);
+                            outputs.Add(new ReagentQuantity(output, reagent.Quantity * amount));
 
                     foreach (var (byproduct, amount) in recipe.Byproducts)
                         _solution.TryAddReagent(basketSolution.Value, new ReagentId(byproduct, null), reagent.Quantity * amount, out _);
                     // ReSharper restore EnforceForeachStatementBraces, EnforceIfStatementBraces
                 }
+
+                var total = outputs.Aggregate(FixedPoint2.Zero, (sum, output) => sum + output.Quantity);
+                var space = beakerSolution.Value.Comp.Solution.AvailableVolume;
+                var scale = total > space ? space.Float() / total.Float() : 1f;
+
+                foreach (var output in outputs)
+                    _solution.TryAddReagent(beakerSolution.Value, output.Reagent, output.Quantity * scale, out _);
 
                 if (TryComp<CoffeeBasketComponent>(basketEnt, out var basket))
                 {

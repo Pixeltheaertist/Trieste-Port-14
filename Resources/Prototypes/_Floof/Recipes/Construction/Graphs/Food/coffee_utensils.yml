@@ -1,0 +1,30 @@
+- type: constructionGraph
+  id: CoffeeUtensils
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: basket
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+    - to: stirrer
+      steps:
+      - material: Steel
+        amount: 1
+        doAfter: 2
+    - to: tamper
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+
+  - node: basket
+    entity: TP14CoffeeBasket
+
+  - node: stirrer
+    entity: TP14CoffeeMixer
+
+  - node: tamper
+    entity: TP14CoffeePress

@@ -1,10 +1,12 @@
 using Content.Shared._TP.Kitchen.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._TP.Kitchen.Systems;
 
@@ -13,6 +15,7 @@ public sealed partial class CoffeeBasketSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private TagSystem _tag = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly ProtoId<TagPrototype> StirrerTag = "CoffeeStirrer";
     private static readonly ProtoId<TagPrototype> TamperTag = "CoffeeTamper";
@@ -63,5 +66,15 @@ public sealed partial class CoffeeBasketSystem : EntitySystem
 
         Dirty(ent);
         args.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSolutionChanged(Entity<CoffeeBasketComponent> ent, ref SolutionChangedEvent args)
+    {
+        if (_timing.ApplyingState || ent.Comp.Prep == CoffeePrep.None)
+            return;
+
+        ent.Comp.Prep = CoffeePrep.None;
+        Dirty(ent);
     }
 }
