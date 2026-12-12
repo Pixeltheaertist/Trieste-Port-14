@@ -2,6 +2,7 @@ using Content.Shared._TP.Kitchen.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
@@ -14,6 +15,7 @@ public sealed partial class CoffeeBasketSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -56,13 +58,18 @@ public sealed partial class CoffeeBasketSystem : EntitySystem
         if (_tag.HasTag(used, StirrerTag))
         {
             ent.Comp.Prep = CoffeePrep.Stirred;
-            _popup.PopupClient(Loc.GetString("coffee-basket-stirred"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("coffee-basket-stirred"), ent, args.User);
         }
         else if (_tag.HasTag(used, TamperTag))
         {
             ent.Comp.Prep |= CoffeePrep.Tamped;
-            _popup.PopupClient(Loc.GetString("coffee-basket-tamped"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("coffee-basket-tamped"), ent, args.User);
         }
+
+        // Remember how much was in the basket when it was prepped, so that heating it up doesn't undo anything.
+        ent.Comp.PrepVolume = _solution.TryGetDrainableSolution(ent.Owner, out _, out var solution)
+            ? solution.Volume
+            : FixedPoint2.Zero;
 
         Dirty(ent);
         args.Handled = true;
@@ -72,6 +79,10 @@ public sealed partial class CoffeeBasketSystem : EntitySystem
     private void OnSolutionChanged(Entity<CoffeeBasketComponent> ent, ref SolutionChangedEvent args)
     {
         if (_timing.ApplyingState || ent.Comp.Prep == CoffeePrep.None)
+            return;
+
+        // Only adding or removing grounds should reset the prep.
+        if (args.Solution.Comp.Solution.Volume == ent.Comp.PrepVolume)
             return;
 
         ent.Comp.Prep = CoffeePrep.None;
