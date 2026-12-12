@@ -39,10 +39,11 @@ namespace Content.Shared.Chemistry.Reaction
         public float MinimumTemperature = 0.0f;
 
         /// <summary>
+        ///     TRIESTE - Laws of thermal dynamics be damned, I guess.
         ///     If true, this reaction will attempt to conserve thermal energy.
         /// </summary>
         [DataField]
-        public bool ConserveEnergy = true;
+        public bool ConserveEnergy = false;
 
         /// <summary>
         ///     The maximum temperature the reaction can occur at.
