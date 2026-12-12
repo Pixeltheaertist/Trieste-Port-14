@@ -10,10 +10,10 @@ namespace Content.Shared._TP.Mechs.Components;
 public sealed partial class StepfatherComponent : Component
 {
     [DataField]
-    public ProtoId<AlertPrototype> BatteryAlert = "BorgBattery";
+    public ProtoId<AlertPrototype> BatteryAlert = "TP14MechBattery";
 
     [DataField]
-    public ProtoId<AlertPrototype> NoBatteryAlert = "BorgBatteryNone";
+    public ProtoId<AlertPrototype> NoBatteryAlert = "TP14MechBatteryNone";
 
     [DataField]
     public float ResetDrawTime;

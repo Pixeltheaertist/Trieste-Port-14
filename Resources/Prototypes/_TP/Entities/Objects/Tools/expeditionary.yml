@@ -13,8 +13,8 @@
     wideAnimationRotation: -90
     soundHit:
       path: "/Audio/Items/drill_hit.ogg"
-    attackRate: 5
+    attackRate: 3 # Each swing drains 0.5 charge.
     damage:
       types:
-        Piercing: 5
-        Structural: 15
+        Piercing: 8
+        Structural: 25
