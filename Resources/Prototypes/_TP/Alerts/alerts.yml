@@ -37,3 +37,13 @@
   description: jellid-alerts-battery-desc
   minSeverity: 0
   maxSeverity: 10
+
+- type: alert
+  parent: BorgBattery
+  id: TP14MechBattery
+  clientHandled: false
+
+- type: alert
+  parent: BorgBatteryNone
+  id: TP14MechBatteryNone
+  clientHandled: false
