@@ -44,7 +44,7 @@ public sealed partial class JellidComponent : Component
     public float HeldPassiveDrain = 3f;
 
     /// <summary>
-    ///     How much heat is transferred to thermal items, such as beakers.
+    ///     How much heat (joules per second) is transferred to thermal items, such as beakers.
     /// </summary>
     [DataField]
     public float HeatTransfer = 30f;
