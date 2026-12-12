@@ -36,15 +36,15 @@ survivor-round-end-alive-on-shuttle-count =
 objective-issuer-swf = [color=turquoise]The Space Wizards Federation[/color]
 
 wizard-title = Wizard
-wizard-description = There's a wizard on the station! You never know what they might do.
+wizard-description = There's a wizard on the platform! You never know what they might do.
 
 roles-antag-wizard-name = Wizard
 roles-antag-wizard-objective = Use your mastery of the arcane to sow chaos and discord.
 
 wizard-role-greeting =
     It's wizard time!
-    Tensions between the Space Wizards Federation and Nanotrasen are on the rise. You've been selected to pay a visit to one of Nanotrasen's space stations and "remind" them why wizards are not to be trifled with.
-    Cause mayhem and destruction! What you do is up to you, but remember that your superiors want you to make it out alive.
+    The Space Wizards Federation and SolGov are in alliance. You've been selected to pay a visit to Trieste Port, an ex-NT oilrig backed by them.
+    Show Trieste-Port a mngical time! We could use their funding for more magic, spells, and table-top game nights.
 
 wizard-round-end-name = wizard
 

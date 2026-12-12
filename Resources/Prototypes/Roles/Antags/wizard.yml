@@ -8,7 +8,7 @@
 - type: antag
   id: Wizard
   name: roles-antag-wizard-name
-  antagonist: true
+  antagonist: false # TRIESTE: 'true'
   # setPreference: true # Disabled as roundstart gamemode until reworked
   objective: roles-antag-wizard-objective # TODO: maybe give random objs and stationary ones from AntagObjectives and AntagRandomObjectives
   guides: [ Wizard ]

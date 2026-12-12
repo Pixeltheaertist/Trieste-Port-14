@@ -149,15 +149,18 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 10
-        Shock: 10
+        Piercing: 15
+        Shock: 5
   - type: MeleeWeapon
     wideAnimationRotation: 0
     damage:
       types:
         Piercing: 4
     angle: 0
-  - type: Electrified # TODO: Look into alternatives, as this is a bit op.
-    shockTime: 1.5
-    shockDamage: 2
-    requirePower: false
+  - type: StunOnCollide
+    stunAmount: 0
+    knockdownAmount: 1.5
+    drop: true
+    slowdownAmount: 2
+    walkSpeedModifier: 0.6
+    sprintSpeedModifier: 0.6
