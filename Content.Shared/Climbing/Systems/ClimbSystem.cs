@@ -91,8 +91,14 @@ public sealed partial class ClimbSystem : VirtualController
             }
 
             var xform = _xformQuery.GetComponent(uid);
+            var oldParent = xform.ParentUid; // TRIESTE
             var oldPosition = xform.LocalPosition;
             _xformSystem.SetLocalPosition(uid, oldPosition + comp.Direction * frameTime, xform);
+
+            // TRIESTE: moving reparents the climber.
+            // In SOME circumstances, it can reparent them to the grid origin. WIZDEN!
+            if (xform.ParentUid != oldParent || comp.NextTransition == null)
+                continue;
 
             var physics = _physicsQuery.GetComponent(uid);
             // TODO: Add a physics query for checking any intersecting entity with a configurable collision mask.
