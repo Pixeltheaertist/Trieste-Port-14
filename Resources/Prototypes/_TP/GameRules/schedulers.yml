@@ -29,6 +29,7 @@
     - id: TP14VentClog
     - id: TP14CloudStormEvent
     - id: TP14RainClear
+    - id: TP14HailStorm
 
 - type: entityTable
   id: TP14AntagEventsTable

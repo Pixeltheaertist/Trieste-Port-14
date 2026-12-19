@@ -85,3 +85,29 @@
     lightning: true
     sunlight: true
     sunlightColor: "#EE4B2B"
+
+# Hail event that pelts Trieste, and anything outside takes Blunt damage.
+# Outdoor lights break, catwalks get dented, and the odd bit of lattice can get knocked loose.
+# Helmets only LESSEN the damage from hail, but hardsuits out-right cancel it.
+- type: entity
+  id: TP14HailStorm
+  parent: BaseStationEventShortDelay
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-hail-storm-start-announcement
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+    endAnnouncement: station-event-hail-storm-end-announcement
+    weight: 2
+    duration: 180
+    maxOccurrences: 2
+    minimumPlayers: 5
+  - type: GameRule
+    delay:
+      min: 30
+      max: 45
+  - type: HailStormRule
+    hailWeather: WeatherHail
+    structureWhitelist:
+      tags:
+      - Catwalk
