@@ -82,6 +82,7 @@
         - id: FoodCondimentBottleBBQ
         - id: FoodCondimentBottleKetchup
         - id: FoodCondimentBottleKetchup
+        - id: TP14HoneyBottle # TRIESTE
     #Rare
     - !type:GroupSelector
       weight: 0.5

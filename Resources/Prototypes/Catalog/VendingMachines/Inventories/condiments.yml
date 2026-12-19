@@ -13,6 +13,7 @@
     FoodCondimentPacketSoy: 5
     FoodCondimentPacketSugar: 5
     FoodCondimentPacketCornoil: 5
+    TP14HoneyPacket: 5 # TRIESTE
     ForkPlastic: 10
     SpoonPlastic: 10
     KnifePlastic: 10
