@@ -1,4 +1,5 @@
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -9,6 +10,9 @@ public sealed partial class CoffeeBasketComponent : Component
 {
     [DataField, AutoNetworkedField]
     public CoffeePrep Prep = CoffeePrep.None;
+
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 PrepVolume;
 
     [DataField]
     public TimeSpan PrepTime = TimeSpan.FromSeconds(0.5);
