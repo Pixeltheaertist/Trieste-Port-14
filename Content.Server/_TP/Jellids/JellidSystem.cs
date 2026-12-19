@@ -38,28 +38,15 @@ public sealed partial class JellidSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private FlammableSystem _flammable = default!;
     [Dependency] private SharedTemperatureSystem _temperature = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        // Proper charging.
-        SubscribeLocalEvent<BatteryComponent, UseInHandEvent>(OnUseBatteryInHand);
-        SubscribeLocalEvent<JellidComponent, JellidBatteryDoAfterEvent>(OnJellidDoAfter);
-
-        // Electrocution events.
-        SubscribeLocalEvent<JellidComponent, ElectrocutedEvent>(OnElectrocution);
-        SubscribeLocalEvent<JellidComponent, TargetBeforeDefibrillatorZapsEvent>(OnBeforeZapped);
-    }
 
     /// <summary>
     ///     A raised-event method that will charge jellids upon being defibbed.
     /// </summary>
     /// <param name="ent">Jellid entity</param>
     /// <param name="args">TargetBeforeDefibrillatorZapsEvent arguments</param>
+    [SubscribeLocalEvent]
     private void OnBeforeZapped(Entity<JellidComponent> ent, ref TargetBeforeDefibrillatorZapsEvent args)
     {
         if (args.DefibTarget != ent.Owner)
@@ -78,6 +65,7 @@ public sealed partial class JellidSystem : EntitySystem
     /// </summary>
     /// <param name="ent">Jellid entity</param>
     /// <param name="args">ElectrocutedEvent args</param>
+    [SubscribeLocalEvent]
     private void OnElectrocution(Entity<JellidComponent> ent, ref ElectrocutedEvent args)
     {
         if (!HasComp<BatteryComponent>(ent.Owner))
@@ -93,6 +81,7 @@ public sealed partial class JellidSystem : EntitySystem
     /// </summary>
     /// <param name="ent">JellidComponent Entity</param>
     /// <param name="args">JellidBatteryDoAfterEvent Arguments</param>
+    [SubscribeLocalEvent]
     private void OnJellidDoAfter(Entity<JellidComponent> ent, ref JellidBatteryDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled)
@@ -109,7 +98,7 @@ public sealed partial class JellidSystem : EntitySystem
 
         var drain = batteryComp.MaxCharge * jellidComp.DrainPercent;
 
-        var itemCharge = _battery.GetCharge((args.Used.Value, batteryComp));
+        var itemCharge = _battery.GetCharge(args.Used.Value).Charge;
         if (itemCharge < drain)
         {
             _popup.PopupEntity(Loc.GetString("jellid-used-failed"), args.User, args.User);
@@ -117,7 +106,7 @@ public sealed partial class JellidSystem : EntitySystem
             return;
         }
 
-        var jellidCharge = _battery.GetCharge((args.User, jellidBatteryComp));
+        var jellidCharge = _battery.GetCharge(args.User).Charge;
         if (jellidCharge + drain >= jellidBatteryComp.MaxCharge)
         {
             args.Repeat = false;
@@ -134,6 +123,7 @@ public sealed partial class JellidSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnUseBatteryInHand(Entity<BatteryComponent> ent, ref UseInHandEvent args)
     {
         if (!TryComp<JellidComponent>(args.User, out _))
@@ -165,16 +155,28 @@ public sealed partial class JellidSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // Tick the shared timers once per frame, then update every jellid when they fire.
+        _alertAccumulator += frameTime;
+        _updateAccumulator += frameTime;
+
+        // Time since the last held-item update, so per-second rates (like heat transfer) scale correctly.
+        var updateElapsed = _updateAccumulator;
+        var doUpdate = _updateAccumulator > UpdateInterval;
+        if (doUpdate)
+            _updateAccumulator = 0f;
+
+        var doAlert = _alertAccumulator > AlertInterval;
+        if (doAlert)
+            _alertAccumulator = 0f;
+
+        if (!doUpdate && !doAlert)
+            return;
+
         var query = EntityQueryEnumerator<JellidComponent, BatteryComponent>();
         while (query.MoveNext(out var jellidUid, out var jellidComp, out var batteryComp))
         {
-            _alertAccumulator += frameTime;
-            _updateAccumulator += frameTime;
-
-            if (_updateAccumulator > UpdateInterval)
+            if (doUpdate)
             {
-                _updateAccumulator = 0;
-
                 // Held item check!
                 // If the user DOES NOT have gloves on and a battery is held, it will slowly drain into the Jellid.
                 // Also check if the user has BURNABLE ITEMS in their hands. If so, burn it to ash.
@@ -185,14 +187,12 @@ public sealed partial class JellidSystem : EntitySystem
                 {
                     UpdateHeldBatteries(jellidUid, jellidComp);
                     UpdateHeldBurnables(jellidUid);
-                    UpdateHeldThermals(jellidUid, jellidComp, frameTime);
+                    UpdateHeldThermals(jellidUid, jellidComp, updateElapsed);
                 }
             }
 
-            if (_alertAccumulator > AlertInterval)
+            if (doAlert)
             {
-                _alertAccumulator = 0f;
-
                 // This is hacky as hell.
                 _battery.RefreshChargeRate(jellidUid);
                 UpdateJellidAlert((jellidUid, jellidComp), batteryComp);
@@ -202,7 +202,7 @@ public sealed partial class JellidSystem : EntitySystem
 
     private void UpdateJellidAlert(Entity<JellidComponent> ent, BatteryComponent batteryComp)
     {
-        var currentCharge = _battery.GetCharge((ent.Owner, batteryComp));
+        var currentCharge = _battery.GetCharge(ent.Owner).Charge;
         var chargeLevel = (short)MathF.Round(_battery.GetChargeLevel((ent.Owner, batteryComp)) * 10f);
 
         if (currentCharge > batteryComp.MaxCharge * 0.1)
@@ -237,12 +237,12 @@ public sealed partial class JellidSystem : EntitySystem
     /// <param name="uid">Jellid uid</param>
     /// <param name="jellidComp">Jellid component</param>
     /// <param name="frameTime">FrameTime</param>
-    private void UpdateHeldThermals(EntityUid uid, JellidComponent jellidComp, float frameTime)
+    private void UpdateHeldThermals(EntityUid uid, JellidComponent jellidComp, float elapsed)
     {
         if (_hands.GetActiveItem(uid) is not { } heldItem)
             return;
 
-        var energy = jellidComp.HeatTransfer * frameTime;
+        var energy = jellidComp.HeatTransfer * elapsed;
         if (HasComp<SolutionComponent>(heldItem))
         {
             foreach (var (_, solutionEnt) in _solutionContainer.EnumerateSolutions(heldItem))
