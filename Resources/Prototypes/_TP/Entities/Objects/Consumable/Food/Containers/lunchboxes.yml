@@ -1,0 +1,331 @@
+- type: entity
+  parent: BaseStorageItem
+  id: TP14LunchboxBase
+  name: lunchbox
+  description: A bare-metal, slightly rusted lunchbox. It holds today's lunch, as well as supplies.
+  prefix: Trieste, Empty
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _TP/Objects/Storage/lunchbox.rsi
+    state: icon
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        base:
+          True: { state: icon-open }
+          False: { state: icon }
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: icon-inhand-left
+      right:
+      - state: icon-inhand-right
+    size: Normal
+    shape:
+    - 0,0,1,1
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/Items/toolbox_drop.ogg
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,0,1
+    - 2,0,4,1
+    - 6,0,6,1
+    storageOpenSound: /Audio/Items/toolbox_open.ogg
+    storageCloseSound: /Audio/Items/toolbox_close.ogg
+    storageInsertSound: /Audio/Items/toolbox_insert.ogg
+    storageRemoveSound: /Audio/Items/toolbox_remove.ogg
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 6
+    soundHit:
+      path: "/Audio/Weapons/smash.ogg"
+
+## FILLED VARIANTS ##
+# TABLES #
+- type: entityTable
+  id: TP14TableLunchboxFood
+  table: !type:AllSelector
+    children:
+    - id: DrinkMREFlask
+    - id: FoodSnackMREBrownie
+    - id: FoodBreadBaguetteSlice
+
+- type: entityTable
+  id: TP14TableLunchboxFoodMoth
+  table: !type:AllSelector
+    children:
+    - id: DrinkMREFlask
+    - id: FoodBreadBaguetteCottonSlice
+      amount: 2
+
+- type: entityTable
+  id: TP14TableLunchboxFoodReptilian
+  table: !type:AllSelector
+    children:
+    - id: DrinkMREFlask
+    - id: FoodMeatCutletCooked
+      amount: 2
+
+# JELLID #
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledJellid
+  suffix: Trieste, Filled, Jellid
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: TP14WaterTankEmergencyFilled
+        - id: ClothingMaskBreathNeck
+        - id: EmergencyMedipen
+        - id: TP14ClothingHandsGlovesFireproof
+        - id: PowerCellMedium
+
+# BASIC #
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilled
+  suffix: Trieste, Filled, Oxygen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledNitrogen
+  suffix: Trieste, Filled, Nitrogen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyNitrogenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledMoth
+  suffix: Trieste, Filled, Moth
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodMoth
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledReptilian
+  suffix: Trieste, Filled, Reptilian
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodReptilian
+
+# EXTENDED #
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledExtended
+  suffix: Trieste, Filled, Extended, Oxygen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ExtendedEmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledExtendedNitrogen
+  suffix: Trieste, Filled, Extended, Nitrogen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ExtendedEmergencyNitrogenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledExtendedMoth
+  suffix: Trieste, Filled, Extended, Moth
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ExtendedEmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodMoth
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledExtendedReptilian
+  suffix: Trieste, Filled, Extended, Reptilian
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ExtendedEmergencyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodReptilian
+
+# SECURITY #
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledSecurity
+  suffix: Trieste, Filled, Security, Oxygen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: ClothingMaskGasSecurity
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledSecurityNitrogen
+  suffix: Trieste, Filled, Security, Nitrogen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyNitrogenTankFilled
+        - id: ClothingMaskGasSecurity
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledSecurityMoth
+  suffix: Trieste, Filled, Security, Moth
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: ClothingMaskGasSecurity
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodMoth
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledSecurityReptilian
+  suffix: Trieste, Filled, Security, Reptilian
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: ClothingMaskGasSecurity
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodReptilian
+
+# CLOWN #
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledClown
+  suffix: Trieste, Filled, Clown, Oxygen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyFunnyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledClownNitrogen
+  suffix: Trieste, Filled, Clown, Nitrogen
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyNitrogenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFood
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledClownMoth
+  suffix: Trieste, Filled, Clown, Moth
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyFunnyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodMoth
+
+- type: entity
+  parent: TP14LunchboxBase
+  id: TP14LunchboxFilledClownReptilian
+  suffix: Trieste, Filled, Clown, Reptilian
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyFunnyOxygenTankFilled
+        - id: TP14ClothingMaskAir
+        - id: EmergencyMedipen
+        - !type:NestedSelector
+          tableId: TP14TableLunchboxFoodReptilian

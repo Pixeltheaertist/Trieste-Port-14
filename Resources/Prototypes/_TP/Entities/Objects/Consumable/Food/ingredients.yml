@@ -1,0 +1,63 @@
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: TP14HoneyBottle
+  name: honey bottle
+  description: Shaped like a bear, and full of 'natural bee honey'. On the back is a label of ingredients.
+  suffix: Trieste, Filled, Honey
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TP14ReagentHoney
+        Quantity: 50
+  - type: SolutionContainerVisuals
+    maxFillLevels: 4
+    fillBaseName: fill-
+  - type: Sprite
+    sprite: _NF/Objects/Consumable/Drinks/honey.rsi
+    layers:
+    - state: icon_empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: fill-4
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    sprite: _NF/Objects/Consumable/Drinks/honey.rsi
+    state: icon
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: { state: "icon" }
+          False: { state: "icon" }
+  - type: Tag
+    tags:
+    - TP14TagHoney
+    - Ingredient
+
+- type: entity
+  parent: BaseFoodCondimentPacket
+  id: TP14HoneyPacket
+  name: honey
+  description: The (once) all natural sweetener. Just as thick, golden, and sweet though!
+  suffix: Trieste, Filled, Honey
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TP14ReagentHoney
+        Quantity: 1
+  - type: Sprite
+    layers:
+    - state: packet-honey
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+    - state: packet-layer
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: label-h-gold
+  - type: Icon
+    state: packet-honey
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2
+    fillBaseName: packet-trans-

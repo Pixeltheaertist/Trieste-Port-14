@@ -1,0 +1,182 @@
+# LOADOUT EFFECTS #
+- type: loadoutEffectGroup
+  id: TP14LEGLunchboxDefault
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Vulpkanin
+
+- type: loadoutEffectGroup
+  id: TP14LEGLunchboxMoth
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Moth
+
+- type: loadoutEffectGroup
+  id: TP14LEGLunchboxReptilian
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Reptilian
+
+- type: loadout
+  id: TP14LoadoutLunchboxJellid
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGWaterBreather
+  storage:
+    back:
+    - TP14LunchboxFilledJellid
+
+# BASIC #
+- type: loadout
+  id: TP14LoadoutLunchbox
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxDefault
+  storage:
+    back:
+    - TP14LunchboxFilled
+
+- type: loadout
+  id: TP14LoadoutLunchboxNitrogen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NitrogenBreather
+  storage:
+    back:
+    - TP14LunchboxFilledNitrogen
+
+- type: loadout
+  id: TP14LoadoutLunchboxMoth
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxMoth
+  storage:
+    back:
+    - TP14LunchboxFilledMoth
+
+- type: loadout
+  id: TP14LoadoutLunchboxReptilian
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxReptilian
+  storage:
+    back:
+    - TP14LunchboxFilledReptilian
+
+# EXTENDED #
+- type: loadout
+  id: TP14LoadoutLunchboxExtended
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxDefault
+  storage:
+    back:
+    - TP14LunchboxFilledExtended
+
+- type: loadout
+  id: TP14LoadoutLunchboxExtendedNitrogen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NitrogenBreather
+  storage:
+    back:
+    - TP14LunchboxFilledExtendedNitrogen
+
+- type: loadout
+  id: TP14LoadoutLunchboxExtendedMoth
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxMoth
+  storage:
+    back:
+    - TP14LunchboxFilledExtendedMoth
+
+- type: loadout
+  id: TP14LoadoutLunchboxExtendedReptilian
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxReptilian
+  storage:
+    back:
+    - TP14LunchboxFilledExtendedReptilian
+
+# SECURITY #
+- type: loadout
+  id: TP14LoadoutLunchboxSecurity
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxDefault
+  storage:
+    back:
+    - TP14LunchboxFilledSecurity
+
+- type: loadout
+  id: TP14LoadoutLunchboxSecurityNitrogen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NitrogenBreather
+  storage:
+    back:
+    - TP14LunchboxFilledSecurityNitrogen
+
+- type: loadout
+  id: TP14LoadoutLunchboxSecurityMoth
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxMoth
+  storage:
+    back:
+    - TP14LunchboxFilledSecurityMoth
+
+- type: loadout
+  id: TP14LoadoutLunchboxSecurityReptilian
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxReptilian
+  storage:
+    back:
+    - TP14LunchboxFilledSecurityReptilian
+
+# CLOWNS #
+- type: loadout
+  id: TP14LoadoutLunchboxClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxDefault
+  storage:
+    back:
+    - TP14LunchboxFilledClown
+
+- type: loadout
+  id: TP14LoadoutLunchboxClownNitrogen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NitrogenBreather
+  storage:
+    back:
+    - TP14LunchboxFilledClownNitrogen
+
+- type: loadout
+  id: TP14LoadoutLunchboxClownMoth
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxMoth
+  storage:
+    back:
+    - TP14LunchboxFilledClownMoth
+
+- type: loadout
+  id: TP14LoadoutLunchboxClownReptilian
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: TP14LEGLunchboxReptilian
+  storage:
+    back:
+    - TP14LunchboxFilledClownReptilian

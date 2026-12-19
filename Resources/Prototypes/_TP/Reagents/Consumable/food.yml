@@ -7,3 +7,13 @@
   group: Foods
   color: "#F9E7BF"
   recognizable: true
+
+- type: reagent
+  id: TP14ReagentHoney
+  name: reagent-name-honey
+  desc: reagent-desc-honey
+  physicalDesc: reagent-physical-desc-thick
+  flavor: honey
+  group: Foods
+  color: "#EBA937"
+  recognizable: true

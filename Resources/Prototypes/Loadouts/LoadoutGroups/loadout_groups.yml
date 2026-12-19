@@ -85,11 +85,17 @@
   minLimit: 3
   hidden: true
   loadouts:
-  - EmergencyNitrogen
-  - EmergencyOxygen
-  - EmergencyWater # TRIESTE: Added.
+  # TRIESTE - START
+  # - EmergencyNitrogen
+  # - EmergencyOxygen
+  - TP14LoadoutLunchbox
+  - TP14LoadoutLunchboxNitrogen
+  - TP14LoadoutLunchboxMoth
+  - TP14LoadoutLunchboxReptilian
+  - TP14LoadoutLunchboxJellid
+  # TRIESTE - END
   - LoadoutSpeciesVoxNitrogen
-  - LoadoutSpeciesJellidWater # TRIESTE: Added.
+  - LoadoutSpeciesJellidWater # TRIESTE
 
 # nitrogen or oxygen tank, depending on what your species needs
 - type: loadoutGroup
@@ -621,9 +627,15 @@
   minLimit: 2
   hidden: true
   loadouts:
-  - EmergencyNitrogenClown
-  - EmergencyOxygenClown
-  - EmergencyWater
+  # TRIESTE START: Lunchboxes replace survival boxes.
+  # - EmergencyNitrogenClown
+  # - EmergencyOxygenClown
+  - TP14LoadoutLunchboxClown
+  - TP14LoadoutLunchboxClownNitrogen
+  - TP14LoadoutLunchboxClownMoth
+  - TP14LoadoutLunchboxClownReptilian
+  - TP14LoadoutLunchboxJellid
+  # TRIESTE END
   - LoadoutSpeciesVoxNitrogen
   - LoadoutSpeciesJellidWater
 
@@ -1025,9 +1037,15 @@
   minLimit: 2
   hidden: true
   loadouts:
-  - EmergencyNitrogenExtended
-  - EmergencyOxygenExtended
-  - EmergencyWater
+  # TRIESTE START: Lunchboxes replace survival boxes.
+  # - EmergencyNitrogenExtended
+  # - EmergencyOxygenExtended
+  - TP14LoadoutLunchboxExtended
+  - TP14LoadoutLunchboxExtendedNitrogen
+  - TP14LoadoutLunchboxExtendedMoth
+  - TP14LoadoutLunchboxExtendedReptilian
+  - TP14LoadoutLunchboxJellid
+  # TRIESTE END
   - LoadoutSpeciesVoxNitrogen
   - LoadoutSpeciesJellidWater
 
@@ -1385,9 +1403,15 @@
   minLimit: 2
   hidden: true
   loadouts:
-  - EmergencyNitrogenSecurity
-  - EmergencyOxygenSecurity
-  - EmergencyWater
+  # TRIESTE START: Lunchboxes replace survival boxes.
+  # - EmergencyNitrogenSecurity
+  # - EmergencyOxygenSecurity
+  - TP14LoadoutLunchboxSecurity
+  - TP14LoadoutLunchboxSecurityNitrogen
+  - TP14LoadoutLunchboxSecurityMoth
+  - TP14LoadoutLunchboxSecurityReptilian
+  - TP14LoadoutLunchboxJellid
+  # TRIESTE END
   - LoadoutSpeciesVoxNitrogen
   - LoadoutSpeciesJellidWater
 
