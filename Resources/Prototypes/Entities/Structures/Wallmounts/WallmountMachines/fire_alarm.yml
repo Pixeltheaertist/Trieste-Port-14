@@ -68,14 +68,15 @@
   - type: Wires
     boardName: wires-board-name-firealarm
     layoutId: FireAlarm
-  - type: Sprite # TRIESTE: old sprite (pre-respriting), see _TP/
-    sprite: _TP/Structures/Wallmounts/air_monitors.rsi
+  - type: Sprite
+    sprite: Structures/Wallmounts/fire-alarm.rsi
+    offset: 0, -0.25
     layers:
-    - state: fire0
+    - state: base
       map: ["fireAlarmBase"]
-    - state: fire_off
+    - state: fire_0
       map: ["fireAlarmState"]
-    - state: fire_b2
+    - state: panel
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: Transform
     anchored: true

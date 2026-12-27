@@ -3,15 +3,19 @@
   parent: PlastitaniumWindow
   name: mechadermis window
   components:
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: Sprite
     drawdepth: WallTops
-    sprite: _TP/Structures/Windows/xenoborg.rsi
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Windows/xenoborg.rsi
+    sprite: Structures/Windows/exo-resin-borg.rsi
+  - type: Icon
+    sprite: Structures/Windows/exo-resin-borg.rsi
     state: full
-  - type: IconSmooth # TRIESTE: old wall/window sprites, see _TP/Structures
-    key: windows
+  - type: IconSmooth
+    key: windows-exo-borg
     states:
-    - !type:CornerSpriteSmoothing # old-style corner sprites
-      mask: [ windows ]
-      base: xenoborg
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ windows-exo-borg ]
+      altMask:
+      - walls-exo-borg
+      - grilles
+      - doors
+      base: window

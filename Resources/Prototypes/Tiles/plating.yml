@@ -14,23 +14,19 @@
   id: Plating
   parent: BasePlating
   name: tiles-plating
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/plating.png
+  sprite: /Textures/Tiles/plating.png
 
 - type: tile
   id: PlatingDamaged
   parent: BasePlating
   name: tiles-plating
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/plating_damaged.png
-  variants: 3
+  sprite: /Textures/Tiles/plating-damaged.png
+  variants: 4
 
 - type: tile
   id: PlatingRCD
   parent: Plating
   name: tiles-rcd-plating
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/plating.png
   baseWhitelist:
     - Space
     - FloorPlanetDirt
@@ -47,8 +43,7 @@
   id: FloorHullReinforced
   parent: BasePlating
   name: tiles-hull-reinforced
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/hull_reinforced.png
+  sprite: /Textures/Tiles/debug-indestructible.png
   footstepSounds:
     collection: FootstepHull
   itemDrop: FloorTileItemSteel
@@ -59,23 +54,19 @@
   id: PlatingAsteroid
   parent: BasePlating
   name: tiles-asteroid-plating
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/Asteroid/asteroid_plating.png
+  sprite: /Textures/Tiles/Asteroid/asteroid-plating.png
 
 - type: tile
   id: PlatingSnow
   name: tiles-snow-plating
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/snow_plating.png #Not in the snow planet RSI because it doesn't have any metadata. Should probably be moved to its own folder later.
   parent: BasePlating
+  sprite: /Textures/Tiles/Snow/snow-plating.png #Not in the snow planet RSI because it doesn't have any metadata. Should probably be moved to its own folder later.
   friction: 0.75 #a little less then actual snow
 
 - type: tile
   id: Lattice
   name: tiles-lattice
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/lattice.png
-  variants: 1
+  sprite: /Textures/Tiles/lattice.png
   baseTurf: Space
   isSubfloor: true
   deconstructTools: [ Cutting ]
@@ -88,5 +79,6 @@
   indestructible: true
   heatCapacity: 10000
   mass: 200
+  variants: 3
   materialComposition:
     Steel: 50 # 0.5 sheets = 1 rod
