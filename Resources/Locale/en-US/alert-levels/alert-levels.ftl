@@ -29,8 +29,8 @@ alert-level-gamma-announcement = P.A.I.L has ordered Gamma level security on the
 alert-level-gamma-instructions = All civilians are to immediately seek their nearest head for transportation to a secure location.
 
 alert-level-delta = Delta
-alert-level-delta-announcement = The planet is under immediate danger of destruction. All citizens are to do everything possible to prevent this outcome. Godspeed.
-alert-level-delta-instructions = Protect the planet at all costs.
+alert-level-delta-nuke-announcement = The station is currently under threat of imminent destruction. Crewmembers are advised to listen to heads of staff for more information.
+alert-level-delta-instructions = Crewmembers are advised to listen to heads of staff for more information.
 
 alert-level-epsilon = Epsilon
 alert-level-epsilon-announcement = *PZZT* NanoTrasen vessels detecte- *PZZT* run.

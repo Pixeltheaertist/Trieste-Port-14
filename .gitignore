@@ -319,3 +319,4 @@ error.glsl
 
 # C# Dev Kit cache file
 *.lscache
+/Tools/_TP/reports

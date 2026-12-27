@@ -1,0 +1,5 @@
+# Announcement changes
+- type: !PartialOnly alertLevel
+  id: DeltaNuke
+  announcement: alert-level-tp-delta-announcement
+  instructions: alert-level-tp-delta-instructions

@@ -1,0 +1,2 @@
+alert-level-tp-delta-announcement = The planet is under immediate danger of destruction. All citizens are to do everything possible to prevent this outcome. Godspeed.
+alert-level-tp-delta-instructions = Protect the planet at all costs.

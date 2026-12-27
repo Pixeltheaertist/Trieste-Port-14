@@ -67,7 +67,7 @@
 - type: alertLevel
   parent: BaseDelta
   id: DeltaNuke
-  announcement: alert-level-delta-announcement
+  announcement: alert-level-delta-nuke-announcement
   sound:
     path: /Audio/Misc/delta.ogg
     params:
