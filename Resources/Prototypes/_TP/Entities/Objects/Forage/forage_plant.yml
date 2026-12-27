@@ -6,6 +6,9 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
         hard: false
   - type: InteractionOutline
   - type: Injurable
