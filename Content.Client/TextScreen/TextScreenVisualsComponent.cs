@@ -161,9 +161,10 @@ public partial struct TextScreenRow()
 {
     /// <summary>
     /// The time this row should next scroll the text by a pixel.
+    /// TRIESTE: This should default to zero, dumbasses.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    public TimeSpan NextScroll = TimeSpan.MaxValue;
+    public TimeSpan NextScroll = TimeSpan.Zero;
 
     /// <summary>
     /// The delay between each pixel scrolled on this screen.
