@@ -62612,7 +62612,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 42.5,-11.5
-- proto: TP14LockerOverseerFilled
+- proto: LockerCaptainFilledTrident
   entities:
   - uid: 371
     components:
