@@ -164,7 +164,8 @@ public sealed partial class SpeedModifierContactsSystem : EntitySystem
     /// <param name="uid">The entity to be added.</param>
     public void AddModifiedEntity(EntityUid uid)
     {
-        if (!HasComp<MovementSpeedModifierComponent>(uid))
+        // TRIESTE: EndCollideEvent can fire while the other entity is being deleted (v298+ ordered events).
+        if (TerminatingOrDeleted(uid) || !HasComp<MovementSpeedModifierComponent>(uid))
             return;
 
         EnsureComp<SpeedModifiedByContactComponent>(uid);
