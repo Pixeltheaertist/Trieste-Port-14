@@ -4,11 +4,10 @@
   name: firelock frame
   description: That is a firelock frame.
   components:
-  - type: Sprite # TRIESTE: old door sprites, see _TP/Structures/Doors
-    sprite: _TP/Structures/Doors/Airlocks/Standard/firelock.rsi
+  - type: Sprite
+    sprite: Structures/Doors/Airlocks/Standard/firelock-base.rsi
     layers:
-    - state: frame1
-      map: [ "enum.ConstructionVisuals.Layer" ]
+    - state: assembly
   - type: Appearance
   - type: Construction
     graph: Firelock
