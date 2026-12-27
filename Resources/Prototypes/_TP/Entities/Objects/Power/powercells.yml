@@ -21,7 +21,7 @@
           Empty: { visible: false }
   - type: Tag
     tags:
-    - MagCell
+    - TP14TagMagCell
 
 - type: entity
   parent: TP14BaseMagCell
@@ -38,7 +38,7 @@
     fireCost: 800  #5 shots
   - type: Tag
     tags:
-    - MagCell
+    - TP14TagMagCell
 
 - type: entity
   name: NT advanced magcell

@@ -33,25 +33,34 @@
 - type: Tag
   id: TP14TagFoodMeatPatty
 
+## H ##
+
 - type: Tag
   id: Harpoon
 
-# Prototypes/_TP/_Partials/Entities/Clothing/Belt/trieste_job.yml
-# Prototypes/_TP/Entities/Objects/Consumable/Food/ingredients.yml
+  # Prototypes/_TP/_Partials/Entities/Clothing/Belt/trieste_job.yml
+  # Prototypes/_TP/Entities/Objects/Consumable/Food/ingredients.yml
 - type: Tag
   id: TP14TagHoney
+
+## J ##
 
 - type: Tag
   id: TagJug # Chemistry Bag and Jugs
 
+## M ##
+
+  # Prototypes/_TP/_Partials/Entities/Objects/Weapons/Guns/Battery/battery_guns.yml
 - type: Tag
-  id: MagCell
+  id: TP14TagMagCell
 
 - type: Tag
   id: TP14MagicCandle
 
 - type: Tag
   id: TP14TagMimic
+
+## O ##
 
 - type: Tag
   id: TP14OvenMachineBoard

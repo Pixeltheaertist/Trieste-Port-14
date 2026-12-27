@@ -1,0 +1,12 @@
+# Replace ammo with mag-cells
+# Odd decision, but okay - Cookie
+- type: !PartialOnly entity
+  id: BaseWeaponPowerCell
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        startingItem: TP14BaseMagCell
+        whitelist:
+          tags: !Clear
+            - TP14TagMagCell

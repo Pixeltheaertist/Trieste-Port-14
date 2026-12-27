@@ -32,7 +32,7 @@
     fireCost: 60
 
 - type: entity
-  parent: [BaseWeaponBattery, BaseNanotrasenContraband]  # Changed from BaseWeaponPowerCellSmall
+  parent: [ BaseWeaponBattery, BaseNanotrasenContraband ]
   id: TP14WeaponNtBlaster
   suffix: Trieste, NanoTraitor
   name: BM-138 power blaster
@@ -62,7 +62,7 @@
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         whitelist:
           tags:
-          - MagCell
+          - TP14TagMagCell
   - type: BatteryAmmoProvider
     proto: NtBolt
     fireCost: 50
