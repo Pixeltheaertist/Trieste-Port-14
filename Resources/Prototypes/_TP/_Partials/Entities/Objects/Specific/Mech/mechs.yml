@@ -1,0 +1,5 @@
+# Fall-system
+- type: !PartialOnly entity
+  id: BaseMech
+  components:
+  - type: FallSystem
