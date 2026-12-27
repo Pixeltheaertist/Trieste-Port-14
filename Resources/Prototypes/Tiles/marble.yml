@@ -2,9 +2,8 @@
   id: FloorWhiteMarble
   parent: BaseStationTile
   name: tiles-white-marble
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/white_marble.png
-  variants: 8
+  sprite: /Textures/Tiles/Marble/white-marble.png
+  variants: 6
   footstepSounds:
     collection: FootstepTile
   friction: 0.8
@@ -22,9 +21,8 @@
   id: FloorDarkMarble
   parent: FloorWhiteMarble
   name: tiles-dark-marble
-  # TRIESTE: pre-respriting tile look, see /Textures/_TP/Tiles
-  sprite: /Textures/_TP/Tiles/dark_marble.png
-  variants: 8
+  sprite: /Textures/Tiles/Marble/dark-marble.png
+  variants: 6
   itemDrop: FloorTileItemDarkMarble
 
 - type: tile

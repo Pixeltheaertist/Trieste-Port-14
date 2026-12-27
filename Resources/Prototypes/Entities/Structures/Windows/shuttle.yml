@@ -3,11 +3,11 @@
   id: ShuttleWindow
   name: shuttle window
   components:
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
-    drawdepth: WallTops
-    sprite: _TP/Structures/Windows/shuttle_window.rsi
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Windows/shuttle_window.rsi
+  - type: Sprite
+    sprite: Structures/Windows/window-shuttle.rsi
+  - type: Icon
+    sprite: Structures/Windows/window-shuttle.rsi
+    state: full
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 3
@@ -30,12 +30,31 @@
           PartRodMetal:
             min: 1
             max: 2
-  - type: IconSmooth # TRIESTE: old wall/window sprites, see _TP/Structures
-    key: windows
+  - type: IconSmooth
+    key: windows-shuttle
     states:
-    - !type:CornerSpriteSmoothing # old-style corner sprites
-      mask: [ windows ]
-      base: swindow
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ windows-shuttle ]
+      altMask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: window
   - type: Construction
     graph: Window
     node: shuttleWindow
@@ -58,10 +77,9 @@
     snap:
     - Window
   components:
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: Sprite
     drawdepth: WallTops
-    sprite: _TP/Structures/Windows/shuttle_window_diagonal.rsi
-    state: state0
+    sprite: Structures/Windows/window-diagonal-shuttle.rsi
   - type: Tag
     tags:
     - Diagonal
@@ -76,8 +94,8 @@
       - marble
       - doors
       base: state
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Windows/shuttle_window_diagonal.rsi
+  - type: Icon
+    sprite: Structures/Windows/window-diagonal-shuttle.rsi
     state: state0
   - type: Fixtures
     fixtures:

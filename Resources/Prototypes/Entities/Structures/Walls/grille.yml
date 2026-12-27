@@ -21,24 +21,48 @@
   - type: Anchorable
     flags:
     - Anchorable
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: Sprite
     drawdepth: Walls
-    sprite: _TP/Structures/Walls/grille.rsi
+    sprite: Structures/Walls/grille.rsi
     layers:
-    - state: grille
     - state: electrified
       sprite: Effects/electricity.rsi
       map: ["enum.ElectrifiedLayers.Sparks"]
       shader: unshaded
       visible: false
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Walls/grille.rsi
-    state: grille
+  - type: Icon
+    sprite: Structures/Walls/grille.rsi
+    state: full
   - type: PlacementReplacement
     key: grilles
-  - type: IconSmooth # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: IconSmooth
     key: grilles
-    states: [] # old sprite wasn't smoothed
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-exo-borg
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-exo-borg
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: grille
+      index: 0
   - type: Electrified
     requirePower: true
     noWindowInTile: true
@@ -100,28 +124,34 @@
     node: grille
 
 ### Diagonal
-
 - type: entity
   parent: Grille
   id: GrilleDiagonal
   name: diagonal grille
   components:
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
-    drawdepth: Walls
-    sprite: _TP/Structures/Walls/grille.rsi
+  - type: Sprite
+    sprite: Structures/Walls/grille-diagonal.rsi
     layers:
-    - state: grille_diagonal
     - state: electrified_diagonal
       sprite: Effects/electricity.rsi
       map: ["enum.ElectrifiedLayers.Sparks"]
       shader: unshaded
       visible: false
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Walls/grille.rsi
-    state: grille_diagonal
-  - type: IconSmooth # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: Icon
+    sprite: Structures/Walls/grille-diagonal.rsi
+    state: state0
+  - type: IconSmooth
     key: grilles
-    states: [] # old sprite wasn't smoothed
+    states:
+    - !type:DiagonalSpriteSmoothing
+      mask:
+      - walls
+      - windows
+      - grilles
+      - marble
+      - doors
+      base: state
+      index: 0
   - type: Fixtures
     fixtures:
       fix1:
@@ -140,20 +170,19 @@
     node: grilleDiagonal
 
 ### Broken state
-
 - type: entity
   parent: [ BaseStructure, StructureHealthFurnitureWeak ]
   id: GrilleBroken
   name: grille
   description: A flimsy framework of iron rods. It has seen better days.
   components:
-  - type: Sprite # TRIESTE: old wall/window sprites, see _TP/Structures
+  - type: Sprite
     drawdepth: Walls
-    sprite: _TP/Structures/Walls/grille.rsi
-    state: grille_broken
-  - type: Icon # TRIESTE: old wall/window sprites, see _TP/Structures
-    sprite: _TP/Structures/Walls/grille.rsi
-    state: grille_broken
+    sprite: Structures/Walls/grille.rsi
+    state: broken
+  - type: Icon
+    sprite: Structures/Walls/grille.rsi
+    state: broken
   - type: RCDDeconstructable
     cost: 6
     delay: 4

@@ -4,7 +4,6 @@
 #Blue/Sodium/etc. - the color of the light
 
 #Basic lights
-
 - type: entity
   abstract: true
   id: BaseWallLight
@@ -22,22 +21,21 @@
   - type: Pullable
   - type: Clickable
   - type: InteractionOutline
-  - type: Sprite # TRIESTE: old sprite
-    sprite: _TP/Structures/Wallmounts/Lighting/light_tube.rsi
+  - type: Sprite
     drawdepth: WallMountedItems
+    offset: 0, 1
     layers:
     - map: ["enum.PoweredLightLayers.Base"]
       state: base
     - map: ["enum.PoweredLightLayers.Glow"]
       state: glow
       shader: unshaded
-    state: base
   - type: PointLight
     color: "#FFE4CE" # 5000K color temp
     energy: 0.8
     radius: 10
     softness: 1
-    offset: "0, 0" # TRIESTE: "0, -0.5"
+#    offset: "0, 0.25"
   - type: RCDDeconstructable
     cost: 4
     delay: 2
@@ -45,7 +43,7 @@
   - type: Physics
     bodyType: Static
   - type: InGas
-    damagedByGas: true # TRIESTE: Water pressure shatters them
+    damagedByGas: true # Water pressure shatters them
     gasThreshold: 75
     damage:
         types:
@@ -92,16 +90,14 @@
   - type: Construction
     graph: LightFixture
     node: tubeLight
-  - type: Sprite # TRIESTE: Old sprite.
-    sprite: _TP/Structures/Wallmounts/Lighting/light_tube.rsi
-    drawdepth: WallMountedItems
+  - type: Sprite
+    sprite: Structures/Wallmounts/Lighting/light-tube.rsi
     layers:
     - map: ["enum.PoweredLightLayers.Base"]
       state: base
     - map: ["enum.PoweredLightLayers.Glow"]
       state: glow
       shader: unshaded
-    state: base
   - type: Destructible
     thresholds:
     - trigger: *DamageMachineFlimsy
@@ -119,8 +115,9 @@
   suffix: Empty
   description: "A light fixture. Draws power and produces light when equipped with a light tube."
   components:
-  - type: Sprite # TRIESTE: old sprite
-    sprite: _TP/Structures/Wallmounts/Lighting/light_tube.rsi
+  - type: Sprite
+    sprite: Structures/Wallmounts/Lighting/light-tube.rsi
+    offset: 0, 1
     state: empty
   - type: PointLight
     enabled: false
@@ -177,7 +174,6 @@
       path: /Audio/Ambience/Objects/light_hum.ogg
 
 #LED lights
-
 - type: entity
   parent: Poweredlight
   id: PoweredlightLED
@@ -208,7 +204,6 @@
     color: "#EEEEFF"
 
 #Exterior lights
-
 - type: entity
   parent: Poweredlight
   id: PoweredlightExterior
@@ -239,7 +234,6 @@
     color: "#B4FCF0"
 
 #Sodium lights
-
 - type: entity
   parent: Poweredlight
   id: PoweredlightSodium
@@ -265,7 +259,6 @@
     color: "#FFAF38"
 
 #Small lights
-
 - type: entity
   parent: [ BaseWallLight, BaseLightHousingDestructible ]
   id: SmallLight
@@ -278,8 +271,8 @@
       range: 2
       sound:
         path: /Audio/Ambience/Objects/light_hum.ogg
-    - type: Sprite # TRIESTE: old sprite (pre-respriting), see _TP/
-      sprite: _TP/Structures/Wallmounts/Lighting/light_small.rsi
+    - type: Sprite
+      sprite: Structures/Wallmounts/Lighting/light-small.rsi
       state: base
     - type: PointLight
       color: "#FFD1A3"
@@ -318,14 +311,14 @@
   suffix: Empty
   description: "A light fixture. Draws power and produces light when equipped with a light bulb."
   components:
-  - type: Sprite # TRIESTE: old sprite (pre-respriting), see _TP/
-    sprite: _TP/Structures/Wallmounts/Lighting/light_small.rsi
+  - type: Sprite
+    sprite: Structures/Wallmounts/Lighting/light-small.rsi
     state: empty
   - type: AmbientSound
     enabled: false
-  - type: PointLight # TRIESTE: old (pre-respriting) light offset
+  - type: PointLight
     enabled: false
-    offset: "0, 0" # TRIESTE: "0, -0.5"
+#    offset: "0, 0.25"
   - type: ContainerContainer
     containers:
       light_bulb: !type:ContainerSlot
@@ -452,20 +445,19 @@
         Blunt: 3
 
 #Emergency Lights
-
 - type: entity
   parent: [ BaseWallLight, BaseLightHousingDestructible ]
   id: EmergencyLight
   name: emergency light
   description: A small light with an internal battery that turns on as soon as it stops receiving any power. Nanotrasen technology allows it to adapt its color to alert crew to the conditions of the station.
   components:
-  - type: PointLight # TRIESTE: old light offset
+  - type: PointLight
     enabled: false
     radius: 5
     energy: 0.6
+    offset: "0, 0.25"
     color: "#7CFC00"
     lightMask: ConeDouble
-    offset: "0, 0.4"
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
   - type: Battery
@@ -479,8 +471,9 @@
   - type: EmergencyLight
   - type: RotatingLight
     speed: 40
-  - type: Sprite # TRIESTE: old sprite
-    sprite: _TP/Structures/Wallmounts/Lighting/emergency_light.rsi
+  - type: Sprite
+    sprite: Structures/Wallmounts/Lighting/emergency-light.rsi
+    offset: 0, 1
     layers:
     - state: base
       map: [ "enum.EmergencyLightVisualLayers.Base" ]
@@ -510,7 +503,6 @@
             max: 1
 
 #Coloured lights
-
 - type: entity
   abstract: true
   parent: Poweredlight
