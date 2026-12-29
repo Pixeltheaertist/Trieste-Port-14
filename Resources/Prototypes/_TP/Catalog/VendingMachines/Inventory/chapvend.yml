@@ -1,35 +1,56 @@
 - type: vendingMachineInventory
   id: ChapVendInventory
-  startingInventory:
-    ClothingUniformJumpsuitChaplain: 2
-    ClothingUniformJumpskirtChaplain: 2
-    ClothingUniformJumpsuitMonasticRobeDark: 1
-    ClothingUniformJumpsuitMonasticRobeLight: 1
-    ClothingNeckStoleChaplain: 1
-    ClothingOuterHoodieChaplain: 1
-    ClothingOuterHoodieBlack: 1
-    ClothingHeadHatHoodNunHood: 1
-    ClothingOuterNunRobe: 1
-    ClothingHeadHatFez: 1
-    ClothingHeadHatPlaguedoctor: 1
-    ClothingHeadHatWitch: 1
-    ClothingHeadHatWitch1: 1
-    ClothingOuterPlagueSuit: 1
-    ClothingMaskPlague: 1
-    ClothingHeadsetService: 2
-    BoxCandle: 2
-    BoxCandleSmall: 2
-    Urn: 5
-    Bible: 1
-  contrabandInventory:
-    FoodBakedBunHotX: 2
-    DrinkWineBottleFull: 1
-    ToyFigurineChaplain: 1
-    ClothingNeckScarfStripedBlack: 3
-    TP14BoxCandleInfinite: 1
-    PlushieLizardJobChaplain: 1
-  emaggedInventory:
-    ClothingOuterRobesCult: 3
-    ClothingHeadHatHoodCulthood: 3
-    ClothingShoesCult: 4
-    BedsheetCult: 4
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatHoodNunHood }
+    startingInventory:
+      ClothingHeadHatHoodNunHood: 1
+      ClothingHeadHatFez: 1
+      ClothingHeadHatPlaguedoctor: 1
+      ClothingHeadHatWitch: 1
+      ClothingHeadHatWitch1: 1
+      ClothingMaskPlague: 1
+      ClothingHeadsetService: 2
+    emaggedInventory:
+      ClothingHeadHatHoodCulthood: 3
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckStoleChaplain }
+    startingInventory:
+      ClothingNeckStoleChaplain: 1
+    contrabandInventory:
+      ClothingNeckScarfStripedBlack: 3
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitChaplain }
+    startingInventory:
+      ClothingUniformJumpsuitChaplain: 2
+      ClothingUniformJumpskirtChaplain: 2
+      ClothingUniformJumpsuitMonasticRobeDark: 1
+      ClothingUniformJumpsuitMonasticRobeLight: 1
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterHoodieChaplain }
+    startingInventory:
+      ClothingOuterHoodieChaplain: 1
+      ClothingOuterHoodieBlack: 1
+      ClothingOuterNunRobe: 1
+      ClothingOuterPlagueSuit: 1
+    emaggedInventory:
+      ClothingOuterRobesCult: 3
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesCult }
+    emaggedInventory:
+      ClothingShoesCult: 4
+  - name: tp-vending-machine-category-misc
+    icon: { entity: BoxCandle }
+    startingInventory:
+      BoxCandle: 2
+      BoxCandleSmall: 2
+      Urn: 5
+      Bible: 1
+    emaggedInventory:
+      BedsheetCult: 4
+    contrabandInventory:
+      FoodBakedBunHotX: 2
+      DrinkWineBottleFull: 1
+      ToyFigurineChaplain: 1
+      TP14BoxCandleInfinite: 1
+      PlushieLizardJobChaplain: 1

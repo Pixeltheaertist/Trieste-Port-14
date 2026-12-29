@@ -1,26 +1,50 @@
 - type: vendingMachineInventory
-  id: CargoVendInventory
-  startingInventory:
-    ClothingBackpackCargo: 3
-    ClothingBackpackSatchelCargo: 3
-    ClothingBackpackDuffelCargo: 3
-    ClothingUniformJumpsuitCargo: 3
-    TP14ClothingUniformWoodcarver: 2
-    ClothingUniformJumpskirtCargo: 3
-    TP14ClothingUniformLieutenantTanktop: 2
-    ClothingShoesColorBlack: 3
-    TP14ClothingShoesWorkboots: 2
-    ClothingHandsGlovesFingerless: 3
-    ClothingHeadHatCargosoft: 3
-    ClothingHeadBandBrown: 3
-    TP14ClothingHeadBucketLightBrown: 3
-    ClothingHeadsetCargo: 3
-    ClothingOuterWinterCargo: 2
-    ClothingNeckScarfStripedBrown: 3
-    ClothingShoesBootsWinterCargo: 2
-    MailBag: 2
-  contrabandInventory:
-    ToyFigurineCargoTech: 1
-    ToyFigurineQuartermaster: 1
-    PlushieLizardJobCargotechnician: 1
-    PlushieLizardJobQuartermaster: 1
+  id: TP14VendingInvCargo
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: TP14ClothingHeadBucketLightBrown }
+    startingInventory:
+      ClothingHeadsetCargo: 3
+      ClothingHeadHatCargosoft: 3
+      ClothingHeadBandBrown: 3
+      TP14ClothingHeadBucketLightBrown: 3
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckScarfStripedBrown }
+    startingInventory:
+      ClothingNeckScarfStripedBrown: 3
+  - name: tp-vending-machine-category-bags
+    icon: { entity: ClothingBackpackCargo }
+    startingInventory:
+      ClothingBackpackCargo: 3
+      ClothingBackpackSatchelCargo: 3
+      ClothingBackpackDuffelCargo: 3
+      MailBag: 3
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitCargo }
+    startingInventory:
+      ClothingUniformJumpsuitCargo: 3
+      ClothingUniformJumpskirtCargo: 3
+      TP14ClothingUniformWoodcarver: 2
+      TP14ClothingUniformLieutenantTanktop: 2
+    contrabandInventory:
+      PlushieLizardJobCargotechnician: 1
+      PlushieLizardJobQuartermaster: 1
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterWinterCargo }
+    startingInventory:
+      ClothingOuterWinterCargo: 3
+  - name: tp-vending-machine-category-handwear
+    icon: { entity: ClothingHandsGlovesFingerless }
+    startingInventory:
+      ClothingHandsGlovesFingerless: 3
+      ClothingHandsGlovesColorBlack: 3
+    contrabandInventory:
+      ToyFigurineCargoTech: 1
+      ToyFigurineQuartermaster: 1
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 3
+      TP14ClothingShoesWorkboots: 2
+      ClothingShoesBootsWinterCargo: 2
+

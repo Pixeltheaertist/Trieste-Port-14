@@ -1,0 +1,61 @@
+# ROBITICS #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineRoboticist
+  suffix: Trieste, Science
+  name: Robotics ClothesVend
+  description: A heavy duty vending machine specializing in roboticist uniforms
+  components:
+  - type: VendingMachine
+    pack: RoboVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/roboticistclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#8b2400"
+  - type: AccessReader
+    access: [["Research"]]
+
+# SCIENCE #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineScience
+  suffix: Trieste, Science
+  name: Science ClothesVend
+  description: A heavy duty vending machine specializing in science uniforms
+  components:
+  - type: VendingMachine
+    pack: SciVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/scienceclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#990099"
+  - type: AccessReader
+    access: [["Research"]]

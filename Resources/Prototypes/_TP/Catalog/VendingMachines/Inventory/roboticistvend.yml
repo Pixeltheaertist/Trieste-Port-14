@@ -1,14 +1,29 @@
 - type: vendingMachineInventory
   id: RoboVendInventory
-  startingInventory:
-    ClothingOuterCoatRobo: 2
-    ClothingUniformJumpsuitRoboticist: 2
-    ClothingUniformJumpskirtRoboticist: 2
-    TP14ClothingUniformSuspiciousSuit: 2
-    ClothingShoesColorBlack: 2
-    ClothingHandsGlovesRobohands: 2
-    ClothingHeadHatCorpsoft: 2
-    ClothingHeadBandSkull: 2
-    ClothingHeadsetRobotics: 2
-    TP14ClothingHeadHatSuspiciousCap: 2
-    ClothingOuterWinterRobo: 2
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatCorpsoft }
+    startingInventory:
+      ClothingHeadHatCorpsoft: 2
+      ClothingHeadBandSkull: 2
+      ClothingHeadsetRobotics: 2
+      TP14ClothingHeadHatSuspiciousCap: 2
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitRoboticist }
+    startingInventory:
+      ClothingUniformJumpsuitRoboticist: 2
+      ClothingUniformJumpskirtRoboticist: 2
+      TP14ClothingUniformSuspiciousSuit: 2
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterCoatRobo }
+    startingInventory:
+      ClothingOuterCoatRobo: 2
+      ClothingOuterWinterRobo: 2
+  - name: tp-vending-machine-category-handwear
+    icon: { entity: ClothingHandsGlovesRobohands }
+    startingInventory:
+      ClothingHandsGlovesRobohands: 2
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 2

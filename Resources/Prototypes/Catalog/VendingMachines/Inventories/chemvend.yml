@@ -25,7 +25,7 @@
       JugSodium: 2
       JugSugar: 3
       JugSulfur: 1
-      JugSeaWater: 1 # TRIESTE
+      TP14JugSeaWater: 1 # TRIESTE
     contrabandInventory:
       DrinkLithiumFlask: 1
       StrangePill: 3

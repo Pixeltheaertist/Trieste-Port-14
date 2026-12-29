@@ -1,19 +1,34 @@
 - type: vendingMachineInventory
   id: LibrarianVendInventory
-  startingInventory:
-    BooksBag: 2
-    BriefcaseBrown: 2
-    HandLabeler: 2
-    Cane: 3
-    ClothingEyesGlasses: 2
-    ClothingEyesGlassesJamjar: 2
-    ClothingNeckScarfStripedGreen: 2
-    ClothingUniformJumpsuitCurator: 3
-    ClothingUniformJumpskirtCurator: 3
-    ClothingUniformJumpsuitLibrarian: 3
-    ClothingUniformJumpskirtLibrarian: 3
-    ClothingShoesBootsLaceup: 2
-    ClothingHeadsetService: 2
-  contrabandInventory:
-    ToyFigurineLibrarian: 1
-    PlushieLizardJobLibrarian: 1
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingEyesGlasses }
+    startingInventory:
+      ClothingEyesGlasses: 2
+      ClothingEyesGlassesJamjar: 2
+      ClothingHeadsetService: 2
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckScarfStripedGreen }
+    startingInventory:
+      ClothingNeckScarfStripedGreen: 2
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitCurator }
+    startingInventory:
+      ClothingUniformJumpsuitCurator: 3
+      ClothingUniformJumpskirtCurator: 3
+      ClothingUniformJumpsuitLibrarian: 3
+      ClothingUniformJumpskirtLibrarian: 3
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesBootsLaceup }
+    startingInventory:
+      ClothingShoesBootsLaceup: 2
+  - name: tp-vending-machine-category-misc
+    icon: { entity: BooksBag }
+    startingInventory:
+      BooksBag: 2
+      BriefcaseBrown: 2
+      HandLabeler: 2
+      Cane: 3
+    contrabandInventory:
+      ToyFigurineLibrarian: 1
+      PlushieLizardJobLibrarian: 1

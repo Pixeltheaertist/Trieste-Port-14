@@ -1,29 +1,52 @@
 - type: vendingMachineInventory
   id: TP14ExpedVendInventory
-  startingInventory:
-    ClothingBackpackSalvage: 3
-    ClothingBackpackSatchelSalvage: 3
-    ClothingBackpackDuffelSalvage: 3
-    ClothingUniformJumpsuitColorBrown: 3
-    ClothingUniformJumpskirtColorBrown: 3
-    ClothingUniformJumpsuitColorPurple: 3
-    ClothingUniformJumpskirtColorPurple: 3
-    ClothingUniformJumpsuitColorYellow: 3
-    ClothingUniformJumpskirtColorYellow: 3
-    ClothingUniformJumpsuitMercenary: 2
-    ClothingShoesColorBlack: 3
-    ClothingShoesColorBrown: 3
-    ClothingShoesColorOrange: 3
-    ClothingShoesColorPurple: 3
-    TP14ClothingShoesWorkboots: 2
-    ClothingHandsGlovesFingerless: 3
-    TP14ClothingHeadBucketBrown: 3
-    TP14ClothingHeadBucketPurple: 3
-    TP14ClothingHeadBucketYellow: 3
-    ClothingHeadsetMining: 3
-    ClothingOuterWinterMiner: 2
-    ClothingNeckScarfStripedBrown: 3
-    ClothingNeckScarfStripedPurple: 3
-  contrabandInventory:
-    ToyFigurineSalvage: 1
-    PlushieLizardJobSalvagespecialist: 1
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: TP14ClothingHeadBucketBrown }
+    startingInventory:
+      TP14ClothingHeadBucketBrown: 3
+      TP14ClothingHeadBucketPurple: 3
+      TP14ClothingHeadBucketYellow: 3
+      ClothingHeadsetMining: 3
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckScarfStripedBrown }
+    startingInventory:
+      ClothingNeckScarfStripedBrown: 3
+      ClothingNeckScarfStripedPurple: 3
+  - name: tp-vending-machine-category-bags
+    icon: { entity: ClothingBackpackSalvage }
+    startingInventory:
+      ClothingBackpackSalvage: 3
+      ClothingBackpackSatchelSalvage: 3
+      ClothingBackpackDuffelSalvage: 3
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitColorBrown }
+    startingInventory:
+      ClothingUniformJumpsuitColorBrown: 3
+      ClothingUniformJumpskirtColorBrown: 3
+      ClothingUniformJumpsuitColorPurple: 3
+      ClothingUniformJumpskirtColorPurple: 3
+      ClothingUniformJumpsuitColorYellow: 3
+      ClothingUniformJumpskirtColorYellow: 3
+      ClothingUniformJumpsuitMercenary: 2
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterWinterMiner }
+    startingInventory:
+      ClothingOuterWinterMiner: 2
+  - name: tp-vending-machine-category-handwear
+    icon: { entity: ClothingHandsGlovesFingerless }
+    startingInventory:
+      ClothingHandsGlovesFingerless: 3
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 3
+      ClothingShoesColorBrown: 3
+      ClothingShoesColorOrange: 3
+      ClothingShoesColorPurple: 3
+      TP14ClothingShoesWorkboots: 2
+  - name: tp-vending-machine-category-misc
+    icon: { entity: ToyFigurineSalvage }
+    contrabandInventory:
+      ToyFigurineSalvage: 1
+      PlushieLizardJobSalvagespecialist: 1

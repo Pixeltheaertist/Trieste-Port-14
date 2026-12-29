@@ -1,0 +1,81 @@
+# CHEMISTRY #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineChem
+  suffix: Trieste, Medical
+  name: Chemist ClothesVend
+  description: A heavy duty vending machine specializing in chemistry uniforms
+  components:
+  - type: VendingMachine
+    pack: ChemClothesVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/chemclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ff6600"
+  - type: AccessReader
+    access: [["Medical"]]
+
+- type: entity
+  parent: VendingMachineChemicals
+  id: VendingMachineChemicalsMaint
+  name: ChemVend
+  suffix: Unlocked
+  description: Probably not the coffee machine.
+  components:
+  - type: AccessReader
+    access: [["Maintenance"]]
+
+# MEDICAL #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachinemedical
+  suffix: Trieste, Medical
+  name: Medical ClothesVend
+  description: A heavy duty vending machine specializing in medical uniforms
+  components:
+  - type: VendingMachine
+    pack: MedVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/medicalclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#2ea300"
+  - type: AccessReader
+    access: [["Medical"]]
+
+- type: entity
+  parent: VendingMachineWallMedical
+  id: VendingMachineWallMedicalMaint
+  name: NanoMed
+  suffix: Unlocked
+  description: "It's a wall-mounted medical equipment dispenser. Natural chemicals only!"
+  components:
+  - type: AccessReader
+    access: [["Maintenance"]]
