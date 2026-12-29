@@ -1,21 +1,42 @@
 - type: vendingMachineInventory
   id: ChemClothesVendInventory
-  startingInventory:
-    ClothingUniformJumpsuitChemistry: 2
-    ClothingUniformJumpskirtChemistry: 2
-    ClothingOuterCoatLabChem: 2
-    ClothingShoesColorWhite: 2
-    ClothingBackpackChemistry: 2
-    ClothingBackpackSatchelChemistry: 2
-    ClothingBackpackDuffelChemistry: 2
-    ChemBag: 2
-    HandLabeler: 3
-    ClothingBeltMedical: 2
-    ClothingHandsGlovesLatex: 2
-    ClothingHeadsetMedical: 2
-    ClothingOuterWinterChem: 2
-    ClothingEyesGlassesChemical: 2
-    TP14ClothingEyepatchHudChemist: 2
-  contrabandInventory:
-    ToyFigurineChemist: 1
-    PlushieLizardJobChemist: 1
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingHeadsetMedical }
+    startingInventory:
+      ClothingHeadsetMedical: 2
+      ClothingEyesGlassesChemical: 2
+      TP14ClothingEyepatchHudChemist: 2
+  - name: tp-vending-machine-category-bags
+    icon: { entity: ClothingBackpackChemistry }
+    startingInventory:
+      ClothingBackpackChemistry: 2
+      ClothingBackpackSatchelChemistry: 2
+      ClothingBackpackDuffelChemistry: 2
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitChemistry }
+    startingInventory:
+      ClothingUniformJumpsuitChemistry: 2
+      ClothingUniformJumpskirtChemistry: 2
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterCoatLabChem }
+    startingInventory:
+      ClothingOuterCoatLabChem: 2
+      ClothingOuterWinterChem: 2
+  - name: tp-vending-machine-category-handwear
+    icon: { entity: ClothingHandsGlovesLatex }
+    startingInventory:
+      ClothingHandsGlovesLatex: 2
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorWhite }
+    startingInventory:
+      ClothingShoesColorWhite: 2
+  - name: tp-vending-machine-category-misc
+    icon: { entity: ChemBag }
+    startingInventory:
+      ChemBag: 2
+      HandLabeler: 3
+      ClothingBeltMedical: 2
+    contrabandInventory:
+      ToyFigurineChemist: 1
+      PlushieLizardJobChemist: 1

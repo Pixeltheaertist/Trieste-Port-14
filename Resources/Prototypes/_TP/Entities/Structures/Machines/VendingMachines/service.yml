@@ -1,0 +1,279 @@
+# BARTENDER #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineBartender
+  suffix: Trieste, Service
+  name: Bartender ClothesVend
+  description: A heavy duty vending machine specializing in bartender uniforms
+  components:
+  - type: VendingMachine
+    pack: BarVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/bartenderclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ff6633"
+  - type: AccessReader
+    access: [ [ "Bar" ] ]
+
+# CHAPLAIN #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineChaplain
+  suffix: Trieste, Service
+  name: Chaplain ClothesVend
+  description: A heavy duty vending machine specializing in chaplain uniforms
+  components:
+  - type: VendingMachine
+    pack: ChapVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/chaplainclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ffcc00"
+  - type: AccessReader
+    access: [ [ "Chapel" ] ]
+
+# CHEF #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineChef
+  suffix: Trieste, Service
+  name: Chef ClothesVend
+  description: A heavy duty vending machine specializing in chef uniforms
+  components:
+  - type: VendingMachine
+    pack: ChefVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/chefclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#b3141e"
+  - type: AccessReader
+    access: [ [ "Kitchen" ] ]
+
+- type: entity
+  parent: VendingMachineDinnerware
+  id: VendingMachineDinnerwareMaint
+  name: Plasteel Chef's Dinnerware Vendor
+  suffix: Unlocked
+  components:
+  - type: AccessReader
+    access: [["Maintenance"]]
+
+- type: entity
+  parent: VendingMachineChefvend
+  id: VendingMachineChefvendMaint
+  name: ChefVend
+  suffix: Unlocked
+  components:
+  - type: AccessReader
+    access: [["Maintenance"]]
+
+## HYDROPONICS ##
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineHydro
+  suffix: Trieste, Service
+  name: Botanist ClothesVend
+  description: A heavy duty vending machine specializing in hydroponics uniforms
+  components:
+  - type: VendingMachine
+    pack: HydroVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/hydroclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#3164ff"
+  - type: AccessReader
+    access: [["Hydroponics"]]
+
+# JANITORIAL #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineJanitor
+  suffix: Trieste, Service
+  name: Janitor ClothesVend
+  description: A heavy duty vending machine specializing in janitorial uniforms
+  components:
+  - type: VendingMachine
+    pack: JaniVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/janitorclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#3164ff"
+  - type: AccessReader
+    access: [["Janitor"]]
+
+# LIBRARIAN #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothesLibrarian
+  suffix: Trieste, Service
+  name: Librarian ClothesVend
+  description: A heavy duty vending machine specializing in librarian uniforms
+  components:
+  - type: VendingMachine
+    pack: LibrarianVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/librarianclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#17a32c"
+  - type: AccessReader
+    access: [["Service"]]
+
+# THREATRE #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothesClown
+  suffix: Trieste
+  name: Honk Vend
+  description: A heavy duty vending machine specializing in clown and mime costumes
+  components:
+  - type: VendingMachine
+    pack: HonkClothesVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/clownclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ffff00"
+  - type: AccessReader
+    access: [["Theatre"]]
+
+- type: entity
+  parent: TP14VendingMachineClothesClown
+  id: TP14VendingMachineClothesClownBroken
+  name: Honk Vend
+  description: A heavy duty vending machine specializing in clown and mime costumes
+  suffix: Trieste, Damaged
+  components:
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+    damage:
+      types:
+        Structural: 150
+
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothesTheater
+  suffix: Trieste
+  name: CostumeVend
+  description: A heavy duty vending machine specializing in theater costumes
+  components:
+  - type: VendingMachine
+    pack: TheaterVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/theaterclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#c71e12"
+  - type: AccessReader
+    access: [ [ "Theatre" ] ]

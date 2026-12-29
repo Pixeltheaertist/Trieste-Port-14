@@ -1,0 +1,92 @@
+# CARGO #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineCargo
+  suffix: Trieste, Cargo
+  name: Cargo ClothesVend
+  description: A heavy duty vending machine specializing in cargo uniforms
+  components:
+  - type: VendingMachine
+    pack: TP14VendingInvCargo
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/cargoclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ff7d00"
+  - type: AccessReader
+    access: [ [ "Cargo" ] ]
+
+# EXPEDITIONS #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineExped
+  suffix: Trieste, Expeditions
+  name: Expedition ClothesVend
+  description: A heavy duty vending machine specializing in expeditionary uniforms
+  components:
+  - type: VendingMachine
+    pack: TP14ExpedVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/cargoclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ff7d00"
+  - type: AccessReader
+    access: [ [ "Salvage" ] ]
+
+# PETROCHEM #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachinePetroChem
+  suffix: Trieste, Petrochem
+  name: Petrochem ClothesVend
+  description: A heavy duty vending machine specializing in petrochem uniforms
+  components:
+  - type: VendingMachine
+    pack: TP14PetroVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/petrochemclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#ab3ac7"
+  - type: AccessReader
+    access: [ [ "Engineering" ] ]

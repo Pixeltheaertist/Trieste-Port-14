@@ -1,0 +1,61 @@
+# ATMOSPHERICS #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineAtmos
+  suffix: Trieste, Atmospherics, Engineering
+  name: Atmospherics ClothesVend
+  description: A heavy duty vending machine specializing in atmos uniforms
+  components:
+  - type: VendingMachine
+    pack: TP14VendingInvAtmos
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/atmosclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#39d431"
+  - type: AccessReader
+    access: [["Engineering"]]
+
+# ENGINEERING #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineEngi
+  suffix: Trieste, Engineering
+  name: Engineer ClothesVend
+  description: A heavy duty vending machine specializing in engineer uniforms
+  components:
+  - type: VendingMachine
+    pack: EngiClothesVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/engiclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#39d431"
+  - type: AccessReader
+    access: [["Engineering"]]

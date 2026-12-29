@@ -1,0 +1,92 @@
+# DETECTIVE #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineDet
+  suffix: Trieste, Security
+  name: Detective ClothesVend
+  description: A heavy duty vending machine specializing in detective uniforms
+  components:
+  - type: VendingMachine
+    pack: DetVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/detclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#336ea6"
+  - type: AccessReader
+    access: [ [ "Security" ] ]
+
+# LAWYER #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothesLawyer
+  suffix: Trieste, Security
+  name: Lawyer ClothesVend
+  description: A heavy duty vending machine specializing in lawyer uniforms
+  components:
+  - type: VendingMachine
+    pack: LawVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/lawyerclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#005dbf"
+  - type: AccessReader
+    access: [["Lawyer"]]
+
+# SECURITY #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineSec
+  suffix: Trieste, Security
+  name: Security ClothesVend
+  description: A heavy duty vending machine specializing in SEC uniforms
+  components:
+  - type: VendingMachine
+    pack: SecVendInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/secclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#990099"
+  - type: AccessReader
+    access: [["Security"]]

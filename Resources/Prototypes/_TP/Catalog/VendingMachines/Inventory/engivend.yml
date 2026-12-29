@@ -1,25 +1,45 @@
 - type: vendingMachineInventory
   id: EngiClothesVendInventory
-  startingInventory:
-    ClothingBackpackDuffelEngineering: 3
-    ClothingBackpackSatchelEngineering: 3
-    ClothingBackpackEngineering: 3
-    ClothingUniformJumpsuitEngineering: 3
-    ClothingUniformJumpskirtEngineering: 3
-    ClothingUniformJumpsuitEngineeringHazard: 3
-    ClothingShoesColorBlack: 3
-    ClothingOuterVestHazard: 3
-    ClothingShoesBootsWork: 3
-    ClothingHeadHatHardhatYellow: 3
-    ClothingHeadHatHardhatOrange: 3
-    TP14ClothingHeadBucketYellow: 2
-    ClothingHeadsetEngineering: 3
-    ClothingOuterWinterEngi: 2
-    ClothingNeckScarfStripedOrange: 3
-    ClothingShoesBootsWinterEngi: 2
-  contrabandInventory:
-    ToyFigurineEngineer: 1
-    ToyFigurineChiefEngineer: 1
-    PlushieLizardJobTechnicalassistant: 1
-    PlushieLizardJobStationengineer: 1
-    PlushieLizardJobChiefengineer: 1
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatHardhatYellow }
+    startingInventory:
+      ClothingHeadHatHardhatYellow: 3
+      ClothingHeadHatHardhatOrange: 3
+      TP14ClothingHeadBucketYellow: 2
+      ClothingHeadsetEngineering: 3
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckScarfStripedOrange }
+    startingInventory:
+      ClothingNeckScarfStripedOrange: 3
+  - name: tp-vending-machine-category-bags
+    icon: { entity: ClothingBackpackDuffelEngineering }
+    startingInventory:
+      ClothingBackpackDuffelEngineering: 3
+      ClothingBackpackSatchelEngineering: 3
+      ClothingBackpackEngineering: 3
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitEngineering }
+    startingInventory:
+      ClothingUniformJumpsuitEngineering: 3
+      ClothingUniformJumpskirtEngineering: 3
+      ClothingUniformJumpsuitEngineeringHazard: 3
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterVestHazard }
+    startingInventory:
+      ClothingOuterVestHazard: 3
+      ClothingOuterWinterEngi: 2
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 3
+      ClothingShoesBootsWork: 3
+      ClothingShoesBootsWinterEngi: 2
+  - name: tp-vending-machine-category-misc
+    icon: { entity: ToyFigurineEngineer }
+    contrabandInventory:
+      ToyFigurineEngineer: 1
+      ToyFigurineChiefEngineer: 1
+      PlushieLizardJobTechnicalassistant: 1
+      PlushieLizardJobStationengineer: 1
+      PlushieLizardJobChiefengineer: 1

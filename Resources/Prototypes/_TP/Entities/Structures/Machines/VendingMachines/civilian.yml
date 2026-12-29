@@ -1,0 +1,51 @@
+# CIVILIAN #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothes
+  suffix: Trieste
+  name: ClothesVend
+  description: An industrial vending machine for clothing.
+  components:
+  - type: VendingMachine
+    pack: TP14VendingInvClothes
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/industrialclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#e0e0e0"
+
+# PRIDE #
+- type: entity
+  parent: VendingMachine
+  id: TP14VendingMachineClothesPride
+  suffix: Trieste, Pride
+  name: PrideVend
+  description: An industrial vending machine for pride clothing
+  components:
+  - type: VendingMachine
+    pack: PrideDrobeInventory
+  - type: VendingMachineVisuals
+    denyState: deny-unshaded
+  - type: Sprite
+    sprite: _TP/Structures/Machines/VendingMachines/prideclothesvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#d5caba"

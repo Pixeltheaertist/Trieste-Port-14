@@ -1,18 +1,39 @@
 - type: vendingMachineInventory
   id: JaniVendInventory
-  startingInventory:
-    ClothingUniformJumpsuitJanitor: 2
-    ClothingUniformJumpskirtJanitor: 2
-    ClothingHandsGlovesJanitor: 2
-    ClothingShoesColorBlack: 2
-    ClothingHeadHatPurplesoft: 2
-    ClothingBeltJanitor: 2
-    ClothingHeadsetService: 2
-    ClothingOuterWinterJani: 2
-    ClothingNeckScarfStripedPurple: 3
-  contrabandInventory:
-    ToyFigurineJanitor: 1
-    PlushieLizardJobJanitor: 1
-  emaggedInventory:
-    ClothingUniformJumpskirtJanimaid: 2
-    ClothingUniformJumpskirtJanimaidmini: 1
+  categories:
+  - name: tp-vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatPurplesoft }
+    startingInventory:
+      ClothingHeadHatPurplesoft: 2
+      ClothingHeadsetService: 2
+  - name: tp-vending-machine-category-neckwear
+    icon: { entity: ClothingNeckScarfStripedPurple }
+    startingInventory:
+      ClothingNeckScarfStripedPurple: 3
+  - name: tp-vending-machine-category-jumpers
+    icon: { entity: ClothingUniformJumpsuitJanitor }
+    startingInventory:
+      ClothingUniformJumpsuitJanitor: 2
+      ClothingUniformJumpskirtJanitor: 2
+    emaggedInventory:
+      ClothingUniformJumpskirtJanimaid: 2
+      ClothingUniformJumpskirtJanimaidmini: 1
+  - name: tp-vending-machine-category-outerwear
+    icon: { entity: ClothingOuterWinterJani }
+    startingInventory:
+      ClothingOuterWinterJani: 2
+  - name: tp-vending-machine-category-handwear
+    icon: { entity: ClothingHandsGlovesJanitor }
+    startingInventory:
+      ClothingHandsGlovesJanitor: 2
+  - name: tp-vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 2
+  - name: tp-vending-machine-category-misc
+    icon: { entity: ClothingBeltJanitor }
+    startingInventory:
+      ClothingBeltJanitor: 2
+    contrabandInventory:
+      ToyFigurineJanitor: 1
+      PlushieLizardJobJanitor: 1
