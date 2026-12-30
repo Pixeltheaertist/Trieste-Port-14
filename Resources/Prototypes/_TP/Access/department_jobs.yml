@@ -1,6 +1,3 @@
-# Groups ACCESS-LEVEL IDs into department tabs in the ID card console.
-# Access-levels not listed in any department show up under 'Other'.
-
 - type: departmentJobs
   id: DepartmentAA
   jobs:
