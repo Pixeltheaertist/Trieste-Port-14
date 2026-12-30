@@ -1,0 +1,100 @@
+- type: departmentJobs
+  id: DepartmentAA
+  jobs:
+  - Quartermaster
+  - Cargo
+  - Salvage
+  - Command
+  - Captain
+  - HeadOfPersonnel
+  - Cryogenics
+  - ChiefEngineer
+  - Engineering
+  - Atmospherics
+  - External
+  - Maintenance
+  - ChiefMedicalOfficer
+  - Medical
+  - Chemistry
+  - Paramedic
+  - ResearchDirector
+  - Research
+  - HeadOfSecurity
+  - Security
+  - Armory
+  - Brig
+  - Detective
+  - GenpopEnter
+  - GenpopLeave
+  - Bar
+  - Kitchen
+  - Hydroponics
+  - Service
+  - Janitor
+  - Theatre
+  - Chapel
+  - Lawyer
+
+- type: departmentJobs
+  id: Cargo
+  jobs:
+  - Quartermaster
+  - Cargo
+  - Salvage
+
+- type: departmentJobs
+  id: Command
+  jobs:
+  - Command
+  - Captain
+  - HeadOfPersonnel
+  - ChiefEngineer
+  - ChiefMedicalOfficer
+  - ResearchDirector
+  - HeadOfSecurity
+
+- type: departmentJobs
+  id: Civilian
+  jobs:
+  - HeadOfPersonnel
+  - Bar
+  - Kitchen
+  - Hydroponics
+  - Service
+  - Janitor
+  - Theatre
+  - Chapel
+  - Lawyer
+
+- type: departmentJobs
+  id: Medical
+  jobs:
+  - Cryogenics
+  - ChiefMedicalOfficer
+  - Medical
+  - Chemistry
+  - Paramedic
+
+- type: departmentJobs
+  id: Engineering
+  jobs:
+  - ChiefEngineer
+  - Engineering
+  - Atmospherics
+
+- type: departmentJobs
+  id: Science
+  jobs:
+  - ResearchDirector
+  - Research
+
+- type: departmentJobs
+  id: Security
+  jobs:
+  - HeadOfSecurity
+  - Security
+  - Armory
+  - Brig
+  - Detective
+  - GenpopEnter
+  - GenpopLeave
